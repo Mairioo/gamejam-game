@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c03udgynebki2"]
+
+[node name="Node2D" type="Node2D" unique_id=2147273330]
+
+[node name="yo!" type="Label" parent="." unique_id=479216326]
+offset_left = 307.0
+offset_top = 252.0
+offset_right = 857.0
+offset_bottom = 307.0
+theme_override_font_sizes/font_size = 40
+text = "WAAAZZZZZAAAAAAAAAAAA"
