@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q6h44jnc7krw"
-path="res://.godot/imported/floors.png-0167d89e27d4a97fbec65116ae6e27ad.ctex"
+uid="uid://c62a4ojl32kpm"
+path="res://.godot/imported/john music (totally).png-fedd07431b3168b6c7d0a46bd16128e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/floors.png"
-dest_files=["res://.godot/imported/floors.png-0167d89e27d4a97fbec65116ae6e27ad.ctex"]
+source_file="res://assets/Spirtes/Player/john music (totally).png"
+dest_files=["res://.godot/imported/john music (totally).png-fedd07431b3168b6c7d0a46bd16128e5.ctex"]
 
 [params]
 

@@ -1,6 +1,10 @@
 extends CharacterBody2D
 @onready var sprite = $sprite
-var animation_state = "idle"
+
+
+enum ANIMATION_STATES {IDLE, MOVE, MOVEFAIL}
+var CurrentState = ANIMATION_STATES.IDLE
+
 const TILE_SIZE = 48
 const SPEED = 100400
 const JUMP_VELOCITY = -400.0
@@ -15,12 +19,17 @@ func set_pos():
 	position = position.snapped(Vector2.ONE * TILE_SIZE)
 	position += Vector2.ONE * TILE_SIZE/2
 func _ready() -> void:
+	
 	set_pos()
 
 func _unhandled_input(event):
 	for dir in inputs.keys():
 		if event.is_action_pressed(dir):
-			move(dir)
+			if Global.LoopProgress == 3.0 or Global.LoopProgress == 0.0:
+				move(dir)
+				CurrentState = ANIMATION_STATES.MOVE
+			else:
+				CurrentState = ANIMATION_STATES.MOVEFAIL
 
 func move(dir):
 	if dir == "right":
@@ -28,7 +37,20 @@ func move(dir):
 	else:
 		sprite.flip_h = 0
 	position += inputs[dir] * TILE_SIZE
+
 func _physics_process(_delta: float) -> void:
 		animations()
+
 func animations():
-	sprite.play("idle")
+	match CurrentState:
+		ANIMATION_STATES.IDLE:
+			sprite.animation = "idle"
+			sprite.frame = int(Global.LoopProgress)
+		ANIMATION_STATES.MOVE:
+			sprite.play("Move")
+			await sprite.animation_looped
+			CurrentState = ANIMATION_STATES.IDLE
+		ANIMATION_STATES.MOVEFAIL:
+			sprite.play("MoveFail")
+			await sprite.animation_looped
+			CurrentState = ANIMATION_STATES.IDLE

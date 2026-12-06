@@ -5,6 +5,9 @@ extends AudioStreamPlayer
 @onready var beats_before_song = $Timer
 var song_position = 0.0
 var song_position_in_beats = 1
+
+var sixteeth_note_beats: int
+
 var seconds_per_beat = 60.0 / bpm
 var beats_before_start = 0
 var last_reported_beat = 1
@@ -13,14 +16,24 @@ var closest = 0.0
 var time_off_beat = 0.0
 signal beat(position)
 signal measures(position)
+
 func _ready() -> void:
-	var seconds_per_beat = 60/bpm
+	play()
+	seconds_per_beat = 60.0 / bpm
+	Global.BPM = self.bpm
+	Global.update_global_values(seconds_per_beat)
 
 func _process(_delta: float) -> void:
 	if playing:
+		
+		print(Global.FullLoopProgress)
+		Global.LoopProgress = fposmod(sixteeth_note_beats, 4)
+		Global.FullLoopProgress = fposmod(song_position_in_beats, 4)
+		
 		song_position = get_playback_position() + AudioServer.get_time_since_last_mix()
 		song_position -= AudioServer.get_output_latency()
 		song_position_in_beats = int(floor(song_position / seconds_per_beat)) + beats_before_start
+		sixteeth_note_beats = int(floor(song_position / seconds_per_beat*4)) + beats_before_start
 		_report_beat()
 
 func _report_beat():

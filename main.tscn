@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://bf01ccw2c6msb" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://wn1rlvf4om1g" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bsaidrr4omtp" path="res://Conductor.tscn" id="2_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://q6h44jnc7krw" path="res://assets/floors.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://q6h44jnc7krw" path="res://assets/Spirtes/floors.png" id="2_lquwl"]
 [ext_resource type="AudioStream" uid="uid://bjbqkk80mswro" path="res://music/Funky-2006.mp3" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://sr3f3uqrlykc" path="res://ui.tscn" id="6_7mycd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
-texture = ExtResource("3_h2yge")
+texture = ExtResource("2_lquwl")
 5:2/0 = 0
 0:3/0 = 0
 1:3/0 = 0
@@ -62,3 +63,8 @@ position = Vector2(-55, -104)
 [node name="Conductor" parent="." unique_id=1976789768 instance=ExtResource("2_1bvp3")]
 stream = ExtResource("4_lquwl")
 bpm = 120
+
+[node name="UI" parent="." unique_id=1756425304 instance=ExtResource("6_7mycd")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=510005819]
+position = Vector2(664, 376)
