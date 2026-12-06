@@ -11,10 +11,11 @@ var inputs = {
 	"left": Vector2.LEFT,
 	"right": Vector2.RIGHT
 }
-
-func _ready() -> void:
+func set_pos():
 	position = position.snapped(Vector2.ONE * TILE_SIZE)
 	position += Vector2.ONE * TILE_SIZE/2
+func _ready() -> void:
+	set_pos()
 
 func _unhandled_input(event):
 	for dir in inputs.keys():
@@ -22,21 +23,12 @@ func _unhandled_input(event):
 			move(dir)
 
 func move(dir):
+	if dir == "right":
+		sprite.flip_h = 1
+	else:
+		sprite.flip_h = 0
 	position += inputs[dir] * TILE_SIZE
-func _physics_process(delta: float) -> void:
-		#velocity += get_gravity() * delta
-		#input_dir = Vector2.ZERO
-		#if Input.is_action_just_pressed("down"):
-			#input_dir = Vector2.DOWN
-		#elif Input.is_action_just_pressed("up"):
-			#input_dir = Vector2.UP
-		#elif Input.is_action_just_pressed("right"):
-			#input_dir = Vector2.RIGHT
-		#elif Input.is_action_just_pressed("left"):
-			#input_dir = Vector2.LEFT
-		#velocity = input_dir*SPEED*delta
-		
-		#move_and_slide()
+func _physics_process(_delta: float) -> void:
 		animations()
 func animations():
 	sprite.play("idle")
