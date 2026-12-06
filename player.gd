@@ -5,7 +5,7 @@ extends CharacterBody2D
 enum ANIMATION_STATES {IDLE, MOVE, MOVEFAIL}
 var CurrentState = ANIMATION_STATES.IDLE
 
-const TILE_SIZE = 48
+const TILE_SIZE = 64
 const SPEED = 100400
 const JUMP_VELOCITY = -400.0
 var input_dir
@@ -16,7 +16,7 @@ var inputs = {
 	"right": Vector2.RIGHT
 }
 func set_pos():
-	position = position.snapped(Vector2.ONE * TILE_SIZE)
+	position = position.snapped((Vector2.ONE * TILE_SIZE))
 	position += Vector2.ONE * TILE_SIZE/2
 func _ready() -> void:
 	

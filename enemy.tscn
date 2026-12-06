@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dm1ag3ay3l05s"]
+
+[sub_resource type="GDScript" id="GDScript_jb4wf"]
+script/source = "extends CharacterBody2D
+const TILE_SIZE = 64
+
+
+func set_pos():
+	position = position.snapped((Vector2.ONE * TILE_SIZE))
+	position += Vector2.ONE * TILE_SIZE/2
+
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	set_pos()
+"
+
+[node name="Generic_Enemy" type="CharacterBody2D" unique_id=1104356419]
+script = SubResource("GDScript_jb4wf")

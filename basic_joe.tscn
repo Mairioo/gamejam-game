@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b20lxewge5mor"]
+
+[ext_resource type="Script" uid="uid://b0sumigxr0yuh" path="res://Scripts/Classes/Enemy.gd" id="1_dgp88"]
+
+[node name="Basic Joe" type="CharacterBody2D" unique_id=750825242]
+script = ExtResource("1_dgp88")
+metadata/_custom_type_script = "uid://b0sumigxr0yuh"

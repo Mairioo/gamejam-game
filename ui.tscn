@@ -171,15 +171,15 @@ position = Vector2(115, 148)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_vstj6")
 autoplay = "default"
-frame_progress = 0.03914388
+frame_progress = 0.52401346
 
 [node name="Hit_Miss" type="AnimatedSprite2D" parent="." unique_id=1006278583]
 z_index = -1
 texture_filter = 1
-position = Vector2(843, 595)
+position = Vector2(994, 455)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_jb4wf")
-animation = &"Hit"
+animation = &"Miss"
 
 [node name="Meter" type="AnimatedSprite2D" parent="." unique_id=1978897698]
 z_index = -2
@@ -189,7 +189,7 @@ rotation = -1.5707964
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_ci8qw")
 autoplay = "default"
-frame_progress = 0.15820675
+frame_progress = 0.64307666
 
 [node name="meterofsomething" type="TextureProgressBar" parent="Meter" unique_id=681162953]
 z_index = -1
@@ -197,7 +197,6 @@ offset_left = -128.0
 offset_top = -128.03224
 offset_right = 128.0
 offset_bottom = 128.49998
-value = 70.0
 texture_progress = SubResource("AtlasTexture_grmq1")
 
 [connection signal="frame_changed" from="Hit_Miss" to="." method="_on_hit_miss_frame_changed"]

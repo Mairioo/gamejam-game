@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://deoe17057jhlg"
+Conductor="*uid://bsaidrr4omtp"
 
 [display]
 

@@ -8,5 +8,7 @@ var FullLoopProgress: float
 
 var MeterValue
 
+signal Beats
+
 func update_global_values(SecperBeat: float):
 	SecondsPerBeat = SecperBeat

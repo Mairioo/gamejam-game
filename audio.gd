@@ -18,6 +18,7 @@ signal beat(position)
 signal measures(position)
 
 func _ready() -> void:
+	
 	play()
 	seconds_per_beat = 60.0 / bpm
 	Global.BPM = self.bpm
