@@ -92,6 +92,8 @@ metadata/_custom_type_script = "uid://bw8itlu0at114"
 [node name="GenericEnemy" type="CharacterBody2D" parent="." unique_id=325655270 node_paths=PackedStringArray("TargetSprite")]
 position = Vector2(738, 287)
 script = ExtResource("9_kek77")
+BeatsPerMove = 2
+MovementRange = 2
 TargetSprite = NodePath("Indicator")
 metadata/_custom_type_script = "uid://b0sumigxr0yuh"
 
