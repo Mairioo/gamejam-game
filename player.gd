@@ -1,6 +1,6 @@
 extends CharacterBody2D
 @onready var sprite = $sprite
-
+@export var UI: CanvasLayer
 
 enum ANIMATION_STATES {IDLE, MOVE, MOVEFAIL}
 var CurrentState = ANIMATION_STATES.IDLE
@@ -27,8 +27,10 @@ func _unhandled_input(event):
 		if event.is_action_pressed(dir):
 			if Global.LoopProgress == 3.0 or Global.LoopProgress == 0.0:
 				move(dir)
+				UI.HitMissSprite.play("Hit")
 				CurrentState = ANIMATION_STATES.MOVE
 			else:
+				UI.HitMissSprite.play("Miss")
 				CurrentState = ANIMATION_STATES.MOVEFAIL
 
 func move(dir):

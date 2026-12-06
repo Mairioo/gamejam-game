@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mtjbulc5o31v"
-path="res://.godot/imported/Sprite-0019.png-1a7e424a486c98f3994787d7be412f2f.ctex"
+uid="uid://bepackr1e8yy4"
+path="res://.godot/imported/Meter.png-e42f5b435f5ce92c5be7dcd029ffb807.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Spirtes/Sprite-0019.png"
-dest_files=["res://.godot/imported/Sprite-0019.png-1a7e424a486c98f3994787d7be412f2f.ctex"]
+source_file="res://assets/Spirtes/UI/Meter.png"
+dest_files=["res://.godot/imported/Meter.png-e42f5b435f5ce92c5be7dcd029ffb807.ctex"]
 
 [params]
 

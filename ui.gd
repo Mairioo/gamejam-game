@@ -1,11 +1,33 @@
 extends CanvasLayer
 @onready var sprite = $Sprite
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var HitMissSprite = $Hit_Miss
+
+@onready var Meter: TextureProgressBar = $Meter/meterofsomething
+
+var tween:Tween
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	sprite.frame = int(Global.LoopProgress)
+
+
+func _on_hit_miss_frame_changed() -> void:
+	if HitMissSprite.frame == 0:
+		if HitMissSprite.animation == "Hit":
+			if tween: tween.kill()
+			tween = create_tween()
+			tween.set_ease(Tween.EASE_OUT)
+			tween.set_trans(Tween.TRANS_BOUNCE)
+			tween.tween_property(Meter, "value", Meter.value + 7, 0.5)
+		else:
+			if tween: tween.kill()
+			tween = create_tween()
+			tween.set_ease(Tween.EASE_OUT)
+			tween.set_trans(Tween.TRANS_BOUNCE)
+			tween.tween_property(Meter, "value", Meter.value - 7, 0.5)
+
+
+func add_to_meterValue(number):
+	var rounded = int(round(number))
+	

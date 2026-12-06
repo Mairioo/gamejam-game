@@ -26,7 +26,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if playing:
 		
-		print(Global.FullLoopProgress)
 		Global.LoopProgress = fposmod(sixteeth_note_beats, 4)
 		Global.FullLoopProgress = fposmod(song_position_in_beats, 4)
 		

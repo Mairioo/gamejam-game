@@ -6,5 +6,7 @@ var SecondsPerBeat: float = 0.5
 var LoopProgress: float
 var FullLoopProgress: float
 
+var MeterValue
+
 func update_global_values(SecperBeat: float):
 	SecondsPerBeat = SecperBeat
