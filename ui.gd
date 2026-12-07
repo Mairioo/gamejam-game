@@ -5,12 +5,14 @@ extends CanvasLayer
 
 @onready var Meter: TextureProgressBar = $Meter/meterofsomething
 
+@onready var HPMeter = $HPbar/HpBar
 
 
 var tween:Tween
 
 
 func _process(_delta: float) -> void:
+	HPMeter.value = Global.HP
 	sprite.frame = int(Global.LoopProgress)
 
 

@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://coi1u46qk6jb7"]
+
+[ext_resource type="Texture2D" uid="uid://dejl2kcrnph5t" path="res://assets/Spirtes/UI/DialogSampleSheet.png" id="1_fmk50"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2k1pn"]
+atlas = ExtResource("1_fmk50")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwnux"]
+atlas = ExtResource("1_fmk50")
+region = Rect2(0, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ln2d"]
+atlas = ExtResource("1_fmk50")
+region = Rect2(96, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iq3ep"]
+atlas = ExtResource("1_fmk50")
+region = Rect2(192, 96, 96, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2k1pn")
+}],
+"loop": 1,
+"name": &"Happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwnux")
+}],
+"loop": 1,
+"name": &"Mad",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ln2d")
+}],
+"loop": 1,
+"name": &"Neutral",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iq3ep")
+}],
+"loop": 1,
+"name": &"Suprise",
+"speed": 5.0
+}]
