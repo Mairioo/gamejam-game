@@ -1,7 +1,6 @@
 extends CharacterBody2D
 @onready var sprite = $sprite
 @export var UI: CanvasLayer
-
 enum ANIMATION_STATES {IDLE, MOVE, MOVEFAIL}
 var CurrentState = ANIMATION_STATES.IDLE
 

@@ -29,5 +29,5 @@ func _on_hit_miss_frame_changed() -> void:
 
 
 func add_to_meterValue(number):
-	var rounded = int(round(number))
+	var _rounded = int(round(number))
 	

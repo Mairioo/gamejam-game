@@ -93,7 +93,6 @@ metadata/_custom_type_script = "uid://bw8itlu0at114"
 position = Vector2(738, 287)
 script = ExtResource("9_kek77")
 BeatsPerMove = 2
-MovementRange = 2
 TargetSprite = NodePath("Indicator")
 metadata/_custom_type_script = "uid://b0sumigxr0yuh"
 

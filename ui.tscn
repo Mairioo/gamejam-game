@@ -163,7 +163,8 @@ texture_filter = 1
 position = Vector2(1036, 518)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_grmq1")
-frame_progress = 0.26072085
+frame = 3
+frame_progress = 0.20088843
 
 [node name="HPbar" type="AnimatedSprite2D" parent="." unique_id=466187558]
 texture_filter = 1

@@ -17,7 +17,7 @@ var BeatCountdown = BeatsPerMove
 
 func _ready() -> void:
 	BeatCountdown = BeatsPerMove
-	Conductor.beat.connect(countdown)
+	Global.beat.connect(countdown)
 
 func countdown(position):
 
