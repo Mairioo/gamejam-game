@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if playing:
-		Global.LoopProgress = fposmod(song_position_in_beats, 4)
+		Global.LoopProgress = fposmod(sixteeth_note_beats, 4)
 		Global.FullLoopProgress = fposmod(song_position_in_beats, 4)
 		song_position = get_playback_position() + AudioServer.get_time_since_last_mix()
 		song_position -= AudioServer.get_output_latency()

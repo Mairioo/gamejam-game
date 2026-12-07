@@ -5,11 +5,14 @@ extends CanvasLayer
 
 @onready var Meter: TextureProgressBar = $Meter/meterofsomething
 
+
+
 var tween:Tween
 
 
 func _process(_delta: float) -> void:
 	sprite.frame = int(Global.LoopProgress)
+
 
 
 func _on_hit_miss_frame_changed() -> void:

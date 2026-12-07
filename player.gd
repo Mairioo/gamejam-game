@@ -16,7 +16,8 @@ var inputs = {
 }
 func set_pos():
 	position = position.snapped((Vector2.ONE * TILE_SIZE))
-	position += Vector2.ONE * TILE_SIZE/2
+	position -= Vector2.ONE * TILE_SIZE/2
+	sprite.offset.y = -TILE_SIZE/2
 func _ready() -> void:
 	
 	set_pos()
@@ -40,7 +41,8 @@ func move(dir):
 	position += inputs[dir] * TILE_SIZE
 
 func _physics_process(_delta: float) -> void:
-		animations()
+	Global.PlayerPos = global_position
+	animations()
 
 func animations():
 	match CurrentState:

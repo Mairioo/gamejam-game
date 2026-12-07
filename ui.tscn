@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://1k25bkt4l30a" path="res://assets/Spirtes/UI/Indicator-sheet.png" id="3_27fn8"]
 [ext_resource type="Texture2D" uid="uid://hlq5hm3dvkp3" path="res://assets/Spirtes/UI/HPbar.png" id="3_ibotj"]
 [ext_resource type="Texture2D" uid="uid://bepackr1e8yy4" path="res://assets/Spirtes/UI/Meter.png" id="4_nltto"]
+[ext_resource type="Texture2D" uid="uid://dmhdkd7qgnyks" path="res://assets/Spirtes/UI/Hitpoint.png" id="6_n5ude"]
+[ext_resource type="Script" uid="uid://d32dy6i80x30o" path="res://Scripts/Classes/HitPoint.gd" id="7_y4yjw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m6e0p"]
 atlas = ExtResource("1_fyqef")
@@ -54,6 +56,67 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7rqds")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sosvr"]
+atlas = ExtResource("6_n5ude")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndy3v"]
+atlas = ExtResource("6_n5ude")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvb2n"]
+atlas = ExtResource("6_n5ude")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_os5c7"]
+atlas = ExtResource("6_n5ude")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2p7n"]
+atlas = ExtResource("6_n5ude")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkygq"]
+atlas = ExtResource("6_n5ude")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_waa4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sosvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndy3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sosvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndy3v")
+}],
+"loop": 1,
+"name": &"Broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvb2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_os5c7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2p7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkygq")
 }],
 "loop": 1,
 "name": &"default",
@@ -173,6 +236,49 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_vstj6")
 autoplay = "default"
 frame_progress = 0.52401346
+
+[node name="HitPoint" type="AnimatedSprite2D" parent="HPbar" unique_id=2034816406]
+texture_filter = 1
+position = Vector2(4.5, 46.5)
+sprite_frames = SubResource("SpriteFrames_waa4j")
+script = ExtResource("7_y4yjw")
+Default_Value = 1
+LoopAnimation = "default"
+BreakAnimation = "Broken"
+metadata/_custom_type_script = "uid://d32dy6i80x30o"
+
+[node name="HitPoint2" type="AnimatedSprite2D" parent="HPbar" unique_id=716422875]
+texture_filter = 1
+position = Vector2(4.5, 46.5)
+sprite_frames = SubResource("SpriteFrames_waa4j")
+frame_progress = 0.2906784
+script = ExtResource("7_y4yjw")
+Default_Value = 2
+LoopAnimation = "default"
+BreakAnimation = "Broken"
+metadata/_custom_type_script = "uid://d32dy6i80x30o"
+
+[node name="HitPoint3" type="AnimatedSprite2D" parent="HPbar" unique_id=292159169]
+texture_filter = 1
+position = Vector2(4.5, 46.5)
+sprite_frames = SubResource("SpriteFrames_waa4j")
+frame_progress = 0.2906784
+script = ExtResource("7_y4yjw")
+Default_Value = 3
+LoopAnimation = "default"
+BreakAnimation = "Broken"
+metadata/_custom_type_script = "uid://d32dy6i80x30o"
+
+[node name="HitPoint4" type="AnimatedSprite2D" parent="HPbar" unique_id=987572096]
+texture_filter = 1
+position = Vector2(4.5, 46.5)
+sprite_frames = SubResource("SpriteFrames_waa4j")
+frame_progress = 0.2906784
+script = ExtResource("7_y4yjw")
+Default_Value = 4
+LoopAnimation = "default"
+BreakAnimation = "Broken"
+metadata/_custom_type_script = "uid://d32dy6i80x30o"
 
 [node name="Hit_Miss" type="AnimatedSprite2D" parent="." unique_id=1006278583]
 z_index = -1
