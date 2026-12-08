@@ -1,5 +1,8 @@
 class_name GenericEnemy extends CharacterBody2D
 
+@export var HpBar: TextureProgressBar
+@export var Camera: Camera2D
+
 @export_category("Movement thiugndigsughs")
 @export var BeatsPerMove: int = 4
 @export var MovementRange: int = 1
@@ -7,9 +10,13 @@ class_name GenericEnemy extends CharacterBody2D
 
 @export_category("Visualssauhufahsuf")
 @export var TargetSprite: Sprite2D
+@export var Sprite: AnimatedSprite2D
 
 @export_category("numberssss")
 @export var damage: int
+@export var BaseHP: int = 100
+var HP: int
+@export var Hitbox: Area2D
 
 const TILE_SIZE = 64
 
@@ -19,7 +26,11 @@ var target_pos: Vector2 = Vector2(0, 0)
 
 var BeatCountdown = BeatsPerMove
 
+var Iframes: int = 60
+
 func _ready() -> void:
+	HpBar.max_value = BaseHP
+	HP = BaseHP
 	BeatCountdown = BeatsPerMove
 	Global.beat.connect(countdown)
 
@@ -33,6 +44,31 @@ func set_pos():
 	position = position.snapped((Vector2.ONE * TILE_SIZE/2))
 
 func _process(_delta: float) -> void:
+	
+	if TargetSprite.visible and Iframes <= 0:
+		Sprite.play("MoveReady")
+	elif !TargetSprite.visible:
+		Sprite.play("Idle")
+	elif Iframes >= 0:
+		Sprite.play("Hit")
+	
+	
+	if HP <= 0:
+		queue_free()
+	
+	if Iframes >= 0:
+		Iframes -= 1
+	HpBar.value = HP
+	if HP < BaseHP:
+		HpBar.visible = true
+	
+	if len(Hitbox.get_overlapping_areas()) > 0:
+		if Hitbox.get_overlapping_areas()[0].visible and Iframes <= 0:
+			Iframes = 60
+			Camera.apply_shake()
+			HP -= Hitbox.get_overlapping_areas()[0].Damage
+			print(HP)
+	
 	TargetSprite.global_position = target_pos
 	if BeatCountdown == 1:
 		TargetSprite.visible = true

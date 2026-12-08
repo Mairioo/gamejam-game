@@ -116,8 +116,9 @@ shape = SubResource("RectangleShape2D_dg77c")
 [node name="Marker2D" type="Marker2D" parent="Camarea" unique_id=163131106]
 position = Vector2(233, 21)
 
-[node name="Basic Joe" parent="." unique_id=750825242 instance=ExtResource("10_4c57u")]
+[node name="Basic Joe" parent="." unique_id=750825242 node_paths=PackedStringArray("Camera") instance=ExtResource("10_4c57u")]
 position = Vector2(806, 286)
+Camera = NodePath("../player/Camera")
 MovementRange = 3
 
 [connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]

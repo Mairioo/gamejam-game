@@ -92,6 +92,7 @@ func _physics_process(delta: float) -> void:
 			modulate = "ffffff"
 		1:
 			BasicAttackIndicator.visible = true
+			BasicAttackIndicator.frame = int(Global.LoopProgress)
 			modulate = "ff00ff"
 	
 	if Stance == 1:
@@ -100,7 +101,12 @@ func _physics_process(delta: float) -> void:
 				BasicAttackIndicator.position = (arrowinputs[dir] * TILE_SIZE) - Vector2(0, TILE_SIZE/2)
 				
 		if Input.is_action_just_pressed("Attack"):
-			print("yah")
+			
+			$BasicAttackIndicator/Hitbos.visible = true
+			await get_tree().create_timer(0.1).timeout
+			Stance = 0
+			$BasicAttackIndicator/Hitbos.visible = false
+			
 	
 	if Input.is_action_just_pressed("Attack"):
 		if Stance == 0:

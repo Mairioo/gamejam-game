@@ -1,25 +1,110 @@
 [gd_scene format=3 uid="uid://b20lxewge5mor"]
 
 [ext_resource type="Script" uid="uid://b0sumigxr0yuh" path="res://Scripts/Classes/Enemy.gd" id="1_dgp88"]
-[ext_resource type="Texture2D" uid="uid://dtarkx77rfvr0" path="res://icon.svg" id="2_ihtoo"]
+[ext_resource type="Texture2D" uid="uid://daqrj5b1ardd5" path="res://assets/Spirtes/Enemytest.png" id="2_bqawr"]
+[ext_resource type="Texture2D" uid="uid://c4tujth604gvp" path="res://assets/Spirtes/EnemyHPbar.png" id="3_bqawr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70jjc"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8hbw"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6lmq"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmg6v"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(96, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsqpe"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssnqi"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftqd8"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grmq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70jjc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8hbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6lmq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmg6v")
+}],
+"loop": 1,
+"name": &"Die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsqpe")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssnqi")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftqd8")
+}],
+"loop": 1,
+"name": &"MoveReady",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ci8qw"]
+atlas = ExtResource("2_bqawr")
+region = Rect2(0, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb4wf"]
+atlas = SubResource("AtlasTexture_ci8qw")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqawr"]
 
-[node name="Basic Joe" type="CharacterBody2D" unique_id=750825242 node_paths=PackedStringArray("TargetSprite")]
+[node name="Basic Joe" type="CharacterBody2D" unique_id=750825242 node_paths=PackedStringArray("HpBar", "TargetSprite", "Sprite", "Hitbox")]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_dgp88")
+HpBar = NodePath("HPbar")
 TargetSprite = NodePath("Indicator")
+Sprite = NodePath("EnemySprite")
+Hitbox = NodePath("Hitbox")
 metadata/_custom_type_script = "uid://b0sumigxr0yuh"
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1329363188]
-position = Vector2(0, 1)
-scale = Vector2(0.328125, 0.3125)
-texture = ExtResource("2_ihtoo")
+[node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=156857762]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_grmq1")
+animation = &"Die"
 
 [node name="Indicator" type="Sprite2D" parent="." unique_id=1238956436]
 modulate = Color(1, 0, 0, 1)
-position = Vector2(0, 1)
-scale = Vector2(0.328125, 0.3125)
-texture = ExtResource("2_ihtoo")
+texture_filter = 1
+position = Vector2(2, 2)
+texture = SubResource("AtlasTexture_jb4wf")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1225620359]
 collision_layer = 2
@@ -27,3 +112,20 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=274338152]
 shape = SubResource("RectangleShape2D_bqawr")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1114327051]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2096631293]
+shape = SubResource("RectangleShape2D_bqawr")
+
+[node name="HPbar" type="TextureProgressBar" parent="." unique_id=2004862019]
+visible = false
+texture_filter = 1
+offset_left = -46.0
+offset_top = -74.0
+offset_right = 50.0
+offset_bottom = 22.0
+value = 100.0
+texture_progress = ExtResource("3_bqawr")
