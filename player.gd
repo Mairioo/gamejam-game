@@ -2,6 +2,8 @@ extends CharacterBody2D
 @onready var sprite = $sprite
 @export var cooldown: Timer
 
+
+@onready var MoveSFX = $Move
 @onready var up = $DirectionChecker/Up
 @onready var down = $DirectionChecker/Down
 @onready var left = $DirectionChecker/Left
@@ -53,6 +55,7 @@ func _unhandled_input(event):
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
 					print(hit_val)
+					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
 					can_move = false
@@ -89,11 +92,9 @@ func _physics_process(delta: float) -> void:
 	match Stance:
 		0:
 			BasicAttackIndicator.visible = false
-			modulate = "ffffff"
 		1:
 			BasicAttackIndicator.visible = true
 			BasicAttackIndicator.frame = int(Global.LoopProgress)
-			modulate = "ff00ff"
 	
 	if Stance == 1:
 		for dir in arrowinputs.keys():
@@ -101,7 +102,8 @@ func _physics_process(delta: float) -> void:
 				BasicAttackIndicator.position = (arrowinputs[dir] * TILE_SIZE) - Vector2(0, TILE_SIZE/2)
 				
 		if Input.is_action_just_pressed("Attack"):
-			if BasicAttackIndicator.frame == 0 or BasicAttackIndicator.frame == 3:
+
+			if BasicAttackIndicator.frame == 2 or BasicAttackIndicator.frame == 3: # MYRA CAN YOU MAKE THIS USE THE TIMING THINGIE YOU MADE I CANT FIGURE IT OUTTTT
 				$BasicAttackIndicator/Hitbos.visible = true
 				BasicAttackIndicator.play("Slash")
 				await get_tree().create_timer(0.1).timeout
@@ -132,8 +134,12 @@ func _physics_process(delta: float) -> void:
 func animations():
 	match CurrentState:
 		ANIMATION_STATES.IDLE:
-			sprite.animation = "idle"
-			sprite.frame = int(Global.LoopProgress)
+			if Stance == 0:
+				sprite.animation = "idle"
+				sprite.frame = int(Global.LoopProgress)
+			else:
+				sprite.animation = "IdleAttack"
+				sprite.frame = int(Global.LoopProgress)
 		ANIMATION_STATES.MOVE:
 			sprite.play("Move")
 			await sprite.animation_looped

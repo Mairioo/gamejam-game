@@ -120,6 +120,14 @@ position = Vector2(233, 21)
 position = Vector2(806, 286)
 Camera = NodePath("../player/Camera")
 MovementRange = 3
+damage = 25
+
+[node name="Basic Joe2" parent="." unique_id=1607020594 node_paths=PackedStringArray("Camera") instance=ExtResource("10_4c57u")]
+position = Vector2(413, 474)
+Camera = NodePath("../player/Camera")
+BeatsPerMove = 2
+TargetingDirection = 0
+damage = 25
 
 [connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]
 

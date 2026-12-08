@@ -1,9 +1,27 @@
 [gd_scene format=3 uid="uid://wn1rlvf4om1g"]
 
 [ext_resource type="Script" uid="uid://bsfskoggw1d7r" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://ctmsw43ok7s33" path="res://assets/Spirtes/Player/NewPlayerSheet.png" id="2_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://c5duqn30xr14v" path="res://assets/Spirtes/Player/filledin.webp" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cyk2cmovfc7fu" path="res://assets/Spirtes/Slash.png" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://du2y8sg2qkf1o" path="res://assets/Spirtes/Player/PlayerTargetIndicator.png" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bbcpsi4sixka2" path="res://music/metronome.wav" id="5_sweqy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
+atlas = ExtResource("2_2hs0m")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
+atlas = ExtResource("2_2hs0m")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pylmc"]
+atlas = ExtResource("2_2hs0m")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbfsw"]
+atlas = ExtResource("2_2hs0m")
+region = Rect2(450, 0, 150, 150)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("2_onrkg")
@@ -43,6 +61,23 @@ region = Rect2(0, 0, 96, 96)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4flbx"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op7ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q13i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pylmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfsw")
+}],
+"loop": 1,
+"name": &"IdleAttack",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_onrkg")
@@ -169,7 +204,7 @@ script = ExtResource("1_onrkg")
 texture_filter = 1
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_4flbx")
-animation = &"MoveFail"
+animation = &"IdleAttack"
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=482570187]
 scale = Vector2(3.3600001, 3.3600001)
@@ -215,5 +250,9 @@ script = SubResource("GDScript_ihtoo")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BasicAttackIndicator/Hitbos" unique_id=1895406670]
 position = Vector2(3, 11)
 shape = SubResource("RectangleShape2D_jb4wf")
+
+[node name="Move" type="AudioStreamPlayer" parent="." unique_id=1773441095]
+stream = ExtResource("5_sweqy")
+volume_db = -27.295
 
 [connection signal="area_entered" from="YowchBox" to="." method="_on_yowch_box_area_entered"]
