@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bh0egftxho7j0"]
+
+[ext_resource type="Script" uid="uid://b6gn3oojsmbyu" path="res://camzone.gd" id="1_qa8md"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grmq1"]
+
+[node name="Camarea" type="Area2D" unique_id=1501408686]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_qa8md")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1988652380]
+shape = SubResource("RectangleShape2D_grmq1")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

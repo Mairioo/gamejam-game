@@ -8,6 +8,9 @@ class_name GenericEnemy extends CharacterBody2D
 @export_category("Visualssauhufahsuf")
 @export var TargetSprite: Sprite2D
 
+@export_category("numberssss")
+@export var damage: int
+
 const TILE_SIZE = 64
 
 var Moveable: bool = false

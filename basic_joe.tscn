@@ -1,7 +1,29 @@
 [gd_scene format=3 uid="uid://b20lxewge5mor"]
 
 [ext_resource type="Script" uid="uid://b0sumigxr0yuh" path="res://Scripts/Classes/Enemy.gd" id="1_dgp88"]
+[ext_resource type="Texture2D" uid="uid://dtarkx77rfvr0" path="res://icon.svg" id="2_ihtoo"]
 
-[node name="Basic Joe" type="CharacterBody2D" unique_id=750825242]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqawr"]
+
+[node name="Basic Joe" type="CharacterBody2D" unique_id=750825242 node_paths=PackedStringArray("TargetSprite")]
 script = ExtResource("1_dgp88")
+TargetSprite = NodePath("Indicator")
 metadata/_custom_type_script = "uid://b0sumigxr0yuh"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1329363188]
+position = Vector2(0, 1)
+scale = Vector2(0.328125, 0.3125)
+texture = ExtResource("2_ihtoo")
+
+[node name="Indicator" type="Sprite2D" parent="." unique_id=1238956436]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0, 1)
+scale = Vector2(0.328125, 0.3125)
+texture = ExtResource("2_ihtoo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1225620359]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=274338152]
+shape = SubResource("RectangleShape2D_bqawr")
