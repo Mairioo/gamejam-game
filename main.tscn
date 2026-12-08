@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://da1qp76aqmiyi" path="res://assets/Spirtes/Testtiles.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://bw8itlu0at114" path="res://Scripts/Classes/RhythmTilemap.gd" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://dtarkx77rfvr0" path="res://icon.svg" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://c7nfhxlghakxc" path="res://temp_beat_label.gd" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://b0sumigxr0yuh" path="res://Scripts/Classes/Enemy.gd" id="9_kek77"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
@@ -105,3 +106,12 @@ modulate = Color(1, 0, 0, 1)
 position = Vector2(0, 1)
 scale = Vector2(0.328125, 0.3125)
 texture = ExtResource("8_5vw27")
+
+[node name="temp_beat_label" type="Label" parent="." unique_id=336194620]
+offset_left = 208.0
+offset_top = 84.0
+offset_right = 333.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 32
+text = "CURRENT BEAT: "
+script = ExtResource("9_4c57u")

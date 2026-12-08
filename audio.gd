@@ -2,11 +2,12 @@ extends AudioStreamPlayer
 @export var bpm: int
 @export var total_measures = 4
 @onready var beats_before_song = $Timer
+@onready var metronome = $metronome
 var song_position = 0.0
 var song_position_in_beats = 1
 var sixteeth_note_beats: int
 var seconds_per_beat = 60.0 / bpm
-var beats_before_start = 0
+var beats_before_start = 2
 var last_reported_beat = 1
 var measure = 1
 var closest = 0.0
@@ -27,12 +28,13 @@ func _process(_delta: float) -> void:
 		song_position_in_beats = int(floor(song_position / seconds_per_beat)) + beats_before_start
 		sixteeth_note_beats = int(floor(song_position / seconds_per_beat*4)) + beats_before_start
 		_report_beat()
-
 func _report_beat():
 	if last_reported_beat < song_position_in_beats:
+		metronome.play()
+		print("Song posistion in seconds: ", song_position)
 		print("last reported beat: ", last_reported_beat)
 		print("song position in beats: ", song_position_in_beats)
-		print("Global loop progress: ", Global.LoopProgress)
+		print("Global loop progress: ", Global.FullLoopProgress)
 		if measure > total_measures:
 			measure = 1
 		Global.beat.emit(song_position_in_beats)

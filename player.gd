@@ -25,7 +25,7 @@ func _ready() -> void:
 func _unhandled_input(event):
 	for dir in inputs.keys():
 		if event.is_action_pressed(dir):
-			if Global.LoopProgress == 3.0 or Global.LoopProgress == 0.0:
+			if Global.LoopProgress == 1.0 or Global.LoopProgress == 0.0:
 				move(dir)
 				UI.HitMissSprite.play("Hit")
 				CurrentState = ANIMATION_STATES.MOVE

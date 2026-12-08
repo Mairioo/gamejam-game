@@ -31,8 +31,6 @@ func set_pos():
 
 func _process(_delta: float) -> void:
 	TargetSprite.global_position = target_pos
-	print(Global.PlayerPos)
-	
 	if BeatCountdown == 1:
 		TargetSprite.visible = true
 		match TargetingDirection:

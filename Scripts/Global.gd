@@ -1,7 +1,7 @@
 extends Node
 
-var BPM: float = 120
-var SecondsPerBeat: float = 0.5
+var BPM: float = 130
+var SecondsPerBeat: float = 60/BPM
 
 var LoopProgress: float
 var FullLoopProgress: float
@@ -14,8 +14,6 @@ var PlayerPos: Vector2
 #- player stuff --------------------------- 
 var HP: int = 2
 var MAX_HP: int = 4
-
-
 #signal Beats
 signal beat(position)
 signal measures(position)
