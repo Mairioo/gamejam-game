@@ -7,14 +7,14 @@ var song_position = 0.0
 var song_position_in_beats = 1
 var sixteeth_note_beats: int
 var seconds_per_beat = 60.0 / bpm
-var beats_before_start = 2
+var beats_before_start = 0
 var last_reported_beat = 1
 var measure = 1
 var closest = 0.0
 var time_off_beat = 0.0
 
 func _ready() -> void:
-	play()
+	#play()
 	seconds_per_beat = 60.0 / bpm
 	Global.BPM = self.bpm
 	Global.update_global_values(seconds_per_beat)
@@ -31,10 +31,13 @@ func _process(_delta: float) -> void:
 func _report_beat():
 	if last_reported_beat < song_position_in_beats:
 		metronome.play()
-		print("Song posistion in seconds: ", song_position)
-		print("last reported beat: ", last_reported_beat)
-		print("song position in beats: ", song_position_in_beats)
-		print("Global loop progress: ", Global.FullLoopProgress)
+		
+		
+		
+		#print("Song posistion in seconds: ", song_position)
+		#print("last reported beat: ", last_reported_beat)
+		#print("song position in beats: ", song_position_in_beats)
+		#print("Global loop progress: ", Global.FullLoopProgress)
 		if measure > total_measures:
 			measure = 1
 		Global.beat.emit(song_position_in_beats)
@@ -53,6 +56,7 @@ func play_from_beat(beat,offset):
 	measure = beat % total_measures
 	
 func _on_timer_timeout() -> void:
+	print("yo")
 	song_position_in_beats += 1
 	if song_position_in_beats < beats_before_start:
 		beats_before_song.start()

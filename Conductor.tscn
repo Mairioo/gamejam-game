@@ -7,6 +7,7 @@
 [node name="Conductor" type="AudioStreamPlayer" unique_id=1976789768]
 stream = ExtResource("1_ii0ch")
 volume_db = -10.174
+autoplay = true
 parameters/looping = true
 script = ExtResource("1_dbxwv")
 bpm = 130
