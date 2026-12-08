@@ -14,6 +14,10 @@ var tween:Tween
 func _process(_delta: float) -> void:
 	HPMeter.value = Global.HP
 	sprite.frame = int(Global.LoopProgress)
+	if Meter.value == Meter.max_value:
+		sprite.animation = "charged"
+	else:
+		sprite.animation = "default"
 
 
 

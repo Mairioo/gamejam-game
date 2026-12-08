@@ -70,7 +70,7 @@ func _process(_delta: float) -> void:
 			Iframes = 60
 			Camera.apply_shake()
 			HP -= Hitbox.get_overlapping_areas()[0].Damage
-			print(HP)
+
 	
 	TargetSprite.global_position = target_pos
 	if BeatCountdown == 1:

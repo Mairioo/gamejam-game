@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://blsicdjscibau"]
+
+[ext_resource type="Script" uid="uid://bqyao1a0m8x7f" path="res://Scripts/Classes/Projectile.gd" id="1_lkdin"]
+[ext_resource type="Texture2D" uid="uid://dmhdkd7qgnyks" path="res://assets/Spirtes/UI/Hitpoint.png" id="2_8hp0o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hp0o"]
+atlas = ExtResource("2_8hp0o")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6j5g"]
+atlas = ExtResource("2_8hp0o")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7423t"]
+atlas = ExtResource("2_8hp0o")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lber4"]
+atlas = ExtResource("2_8hp0o")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chhui"]
+atlas = ExtResource("2_8hp0o")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkiii"]
+atlas = ExtResource("2_8hp0o")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jb4wf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hp0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6j5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7423t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lber4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chhui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkiii")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_8hp0o"]
+script/source = "extends Area2D
+
+@export var Damage: int
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grmq1"]
+
+[node name="Fire" type="Node2D" unique_id=805557320]
+
+[node name="Projectile" type="AnimatedSprite2D" parent="." unique_id=1380803538]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jb4wf")
+autoplay = "default"
+script = ExtResource("1_lkdin")
+metadata/_custom_type_script = "uid://bqyao1a0m8x7f"
+
+[node name="Collision" type="Area2D" parent="Projectile" unique_id=1615720367]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_8hp0o")
+Damage = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Collision" unique_id=2133883916]
+shape = SubResource("CircleShape2D_grmq1")
+
+[connection signal="animation_finished" from="Projectile" to="Projectile" method="_on_animation_finished"]
