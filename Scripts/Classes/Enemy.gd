@@ -45,15 +45,18 @@ func set_pos():
 
 func _process(_delta: float) -> void:
 	
-	if TargetSprite.visible and Iframes <= 0:
-		Sprite.play("MoveReady")
-	elif !TargetSprite.visible:
-		Sprite.play("Idle")
-	elif Iframes >= 0:
-		Sprite.play("Hit")
+	if HP > 0:
+		if TargetSprite.visible and Iframes <= 0:
+			Sprite.play("MoveReady")
+		elif !TargetSprite.visible:
+			Sprite.play("Idle")
+		elif Iframes >= 0:
+			Sprite.play("Hit")
 	
 	
 	if HP <= 0:
+		Sprite.play("Die")
+		await Sprite.animation_finished
 		queue_free()
 	
 	if Iframes >= 0:

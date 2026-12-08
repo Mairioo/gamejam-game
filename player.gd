@@ -52,13 +52,13 @@ func _unhandled_input(event):
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
+					print(hit_val)
 					move(dir)
 					time_of_press = 0
 					can_move = false
 					UI.HitMissSprite.play("Hit")
 					CurrentState = ANIMATION_STATES.MOVE
 					accuracy.text = key
-					print(key)
 					return
 				else:
 					UI.HitMissSprite.play("Miss")
@@ -101,11 +101,21 @@ func _physics_process(delta: float) -> void:
 				BasicAttackIndicator.position = (arrowinputs[dir] * TILE_SIZE) - Vector2(0, TILE_SIZE/2)
 				
 		if Input.is_action_just_pressed("Attack"):
-			
-			$BasicAttackIndicator/Hitbos.visible = true
-			await get_tree().create_timer(0.1).timeout
-			Stance = 0
-			$BasicAttackIndicator/Hitbos.visible = false
+			if BasicAttackIndicator.frame == 0 or BasicAttackIndicator.frame == 3:
+				$BasicAttackIndicator/Hitbos.visible = true
+				BasicAttackIndicator.play("Slash")
+				await get_tree().create_timer(0.1).timeout
+				Stance = 0
+				
+				$BasicAttackIndicator/Hitbos.visible = false
+				await BasicAttackIndicator.animation_finished
+				BasicAttackIndicator.play("Sword")
+			else:
+				#$BasicAttackIndicator/Hitbos.visible = true
+				CurrentState = ANIMATION_STATES.MOVEFAIL
+				await get_tree().create_timer(0.1).timeout
+				Stance = 0
+				#$BasicAttackIndicator/Hitbos.visible = false
 			
 	
 	if Input.is_action_just_pressed("Attack"):
