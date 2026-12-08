@@ -115,3 +115,15 @@ offset_bottom = 107.0
 theme_override_font_sizes/font_size = 32
 text = "CURRENT BEAT: "
 script = ExtResource("9_4c57u")
+
+[node name="accuracy_temp_label" type="Label" parent="." unique_id=1384839291]
+offset_left = 983.0
+offset_top = 53.0
+offset_right = 1149.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 32
+
+[node name="cooldown" type="Timer" parent="." unique_id=1443949280]
+one_shot = true
+
+[connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]

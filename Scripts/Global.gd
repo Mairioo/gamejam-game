@@ -2,7 +2,13 @@ extends Node
 
 var BPM: float = 130
 var SecondsPerBeat: float = 60/BPM
-
+# hit windows are counted in seconds.
+var hit_windows = {
+	"Perfect": 0.1,
+	"Good": 0.15,
+	"Okay": 0.20
+}
+var time_off_beat = 0.0
 var LoopProgress: float
 var FullLoopProgress: float
 

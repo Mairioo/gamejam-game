@@ -180,6 +180,8 @@ const Portraits = {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().create_timer(3).timeout
+	sayline(\"Yo octo theres hit windows now (feel free to tweak em, the hit windows are in seconds) and movement delay to get rid of spamming!.\",\"Base\",\"Happy\")
+	await donetalking
 	sayline(\"This reminds me of the time in [color=deep_pink][shake]TETO CLICKER[/shake][/color] when you [shake]CLICKED[/shake] teto.\", \"Base\", \"Happy\")
 	await donetalking
 	sayline(\"I actaully think I am more of a [color=cyan][shake]HATSUNE MIKU[/shake][/color] fan myself.\", \"Base\", \"Mad\")
