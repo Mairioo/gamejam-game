@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://ddyv7w1qdsie7"]
+
+[ext_resource type="Texture2D" uid="uid://cv14hjm87na5o" path="res://assets/Spirtes/UI/shopbg.png" id="1_2shtd"]
+[ext_resource type="Texture2D" uid="uid://87ia000x701n" path="res://assets/Spirtes/UI/shooptextbox.png" id="2_io27d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io27d"]
+atlas = ExtResource("1_2shtd")
+region = Rect2(0, 0, 400, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdj0q"]
+atlas = ExtResource("1_2shtd")
+region = Rect2(400, 0, 400, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6jq0"]
+atlas = ExtResource("1_2shtd")
+region = Rect2(0, 192, 400, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ps1r"]
+atlas = ExtResource("1_2shtd")
+region = Rect2(400, 192, 400, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grmq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io27d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdj0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6jq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ps1r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_k6pkm"]
+script/source = "extends Node2D
+
+@onready var Text = $textbox/Text
+
+
+@onready var Textbox = $textbox
+
+
+signal donetalking
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	await get_tree().create_timer(3).timeout
+	#sayline(\"Yo octo theres hit windows now (feel free to tweak em, the hit windows are in seconds) and movement delay to get rid of spamming!.\",\"Base\",\"Happy\")
+	#await donetalking
+	sayline(\"I am currently holding a [color=deep_blue][shake]BOOMBOX.\")
+	await donetalking
+	sayline(\"I actaully think I am more of a [color=cyan][shake]HATSUNE MIKU[/shake][/color] fan myself.\")
+
+
+
+func sayline(Line: String):
+	
+	
+	
+
+	
+	Textbox.visible = true
+	Text.text = Line
+	Text.visible_characters = 0
+	
+	for i in len(Line):
+		Text.visible_characters += 1
+		await get_tree().create_timer(0.05).timeout
+	
+	await get_tree().create_timer(1).timeout
+
+	Textbox.visible = false
+	
+	donetalking.emit()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyrku"]
+atlas = ExtResource("2_io27d")
+region = Rect2(0, 0, 400, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xp22"]
+atlas = ExtResource("2_io27d")
+region = Rect2(400, 0, 400, 384)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ow1eo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyrku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xp22")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Shop" type="CanvasLayer" unique_id=539639769]
+
+[node name="BG" type="AnimatedSprite2D" parent="." unique_id=1288056969]
+position = Vector2(696, 332)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_grmq1")
+autoplay = "default"
+frame_progress = 0.9783937
+
+[node name="Dialogue" type="Node2D" parent="." unique_id=1081774501]
+script = SubResource("GDScript_k6pkm")
+
+[node name="textbox" type="AnimatedSprite2D" parent="Dialogue" unique_id=1772753686]
+texture_filter = 1
+position = Vector2(413, 683.00006)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_ow1eo")
+autoplay = "default"
+
+[node name="Text" type="RichTextLabel" parent="Dialogue/textbox" unique_id=1685220054]
+offset_left = -102.28571
+offset_top = -182.00002
+offset_right = 149.14285
+offset_bottom = -114.000015
+scale = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false

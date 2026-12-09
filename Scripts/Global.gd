@@ -25,5 +25,11 @@ var MAX_HP: int = 100
 #signal Beats
 signal beat(position)
 signal measures(position)
+
+const Spells = {
+	"Generic": preload("res://Scenes/Projectiles/fire.tscn")
+}
+
+
 func update_global_values(SecperBeat: float):
 	SecondsPerBeat = SecperBeat
