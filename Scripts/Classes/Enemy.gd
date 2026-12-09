@@ -44,7 +44,6 @@ func set_pos():
 	position = position.snapped((Vector2.ONE * TILE_SIZE/2))
 
 func _process(_delta: float) -> void:
-	
 	if HP > 0:
 		if TargetSprite.visible and Iframes <= 0:
 			Sprite.play("MoveReady")
