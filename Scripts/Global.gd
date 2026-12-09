@@ -12,7 +12,7 @@ var time_off_beat = 0.0
 var LoopProgress: float
 var FullLoopProgress: float
 
-var MeterValue
+var MeterValue = 0
 
 var PlayerPos: Vector2
 #- Camera Jam -----------------------------
@@ -25,6 +25,9 @@ var MAX_HP: int = 100
 #signal Beats
 signal beat(position)
 signal measures(position)
+
+var EquippedSpell: int = 1
+
 
 const Spells = {
 	"Generic": preload("res://Scenes/Projectiles/fire.tscn")

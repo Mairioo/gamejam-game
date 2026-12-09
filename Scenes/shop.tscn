@@ -53,10 +53,10 @@ signal donetalking
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(1).timeout
 	#sayline(\"Yo octo theres hit windows now (feel free to tweak em, the hit windows are in seconds) and movement delay to get rid of spamming!.\",\"Base\",\"Happy\")
 	#await donetalking
-	sayline(\"I am currently holding a [color=deep_blue][shake]BOOMBOX.\")
+	sayline(\"I am currently holding a [color=deep_blue][shake]BOOMBOX[/shake][/color].\")
 	await donetalking
 	sayline(\"e\")
 
@@ -112,7 +112,7 @@ position = Vector2(696, 332)
 scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_grmq1")
 autoplay = "default"
-frame_progress = 0.8641127
+frame_progress = 0.10875874
 
 [node name="Dialogue" type="Node2D" parent="." unique_id=1081774501]
 script = SubResource("GDScript_k6pkm")

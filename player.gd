@@ -11,9 +11,19 @@ extends CharacterBody2D
 @export var UI: CanvasLayer
 @export var Camera: Camera2D
 
+@onready var SwordHB = $BasicAttackIndicator/Hitbos
 @onready var accuracy = $"../accuracy_temp_label"
 @onready var BasicAttackIndicator = $BasicAttackIndicator
+
+@export_category("Spells (debug testing)")
+@export var Spell1: PackedScene
+@export var Spell2: PackedScene
+
+
 enum ANIMATION_STATES {IDLE, MOVE, MOVEFAIL}
+
+var SpellDirection: String
+
 var Stance: int = 0
 var CurrentState = ANIMATION_STATES.IDLE
 var time_of_press = 0.0
@@ -42,38 +52,43 @@ func _unhandled_input(event):
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
-					#print("Hit window: ", time_of_press)
+					print("Hit window: ", time_of_press)
 					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
 					can_move = false
 					UI.HitMissSprite.play("Hit")
+					UI.Update_meter_value(7)
 					CurrentState = ANIMATION_STATES.MOVE
 					accuracy.text = key
 					return
 				else:
 					#print("missed hit window: ", time_of_press)
 					UI.HitMissSprite.play("Miss")
+					UI.Update_meter_value(-20)
 					time_of_press = 0
 					CurrentState = ANIMATION_STATES.MOVEFAIL
 					
 
 func attack_aiming():
 	var delta_pos = get_global_mouse_position() - global_position
-	print(global_position)
 	if abs(delta_pos.x) >= abs(delta_pos.y):
 		if delta_pos.x >= 0:
 			#print("Right!")
+			SpellDirection = "Right"
 			BasicAttackIndicator.position = (Vector2.RIGHT * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
 		else:
 			#print("Left!")
+			SpellDirection = "Left"
 			BasicAttackIndicator.position = (Vector2.LEFT* TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
 	else:
 		if delta_pos.y >= 0:
 			#print("Down!")
+			SpellDirection = "Down"
 			BasicAttackIndicator.position = (Vector2.DOWN * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
 		else:
 			#print("Up!")
+			SpellDirection = "Up"
 			BasicAttackIndicator.position = (Vector2.UP * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
 				
 				
@@ -102,25 +117,68 @@ func _physics_process(delta: float) -> void:
 		0:
 			BasicAttackIndicator.visible = false
 		1:
+			attack_aiming()
 			BasicAttackIndicator.visible = true
 			BasicAttackIndicator.frame = int(Global.LoopProgress)
-	
-	if Stance == 1:
-		attack_aiming()
+		2:
+			attack_aiming()
+			BasicAttackIndicator.visible = true
+			BasicAttackIndicator.frame = int(Global.LoopProgress)
+
+		
+		
+	if Input.is_action_just_pressed("Spell"):
+		if Stance == 0:
+			Stance = 2
+		elif Stance == 2:
+			var Spell
+			if Global.EquippedSpell == 1:
+				Spell = Spell1.instantiate()
+			else:
+				Spell = Spell2.instantiate()
+			Spell.global_position = position - Vector2(TILE_SIZE/2.0, TILE_SIZE/2.0)
+			match SpellDirection:
+				"Right":
+					Spell.rotation = deg_to_rad(0.0)
+				"Down":
+					Spell.rotation = deg_to_rad(90.0)
+				"Left":
+					Spell.rotation = deg_to_rad(180.0)
+				"Up":
+					Spell.rotation = deg_to_rad(-90.0)
+					
+			if Global.MeterValue >= Spell.MeterCost:
+				UI.Update_meter_value(-Spell.MeterCost)
+				add_child(Spell)
+			
+			
+			Stance = 0
+		else: Stance = 2
+
 		
 	if Input.is_action_just_pressed("Attack"):
 		if Stance == 0:
 			Stance = 1
 		elif Stance == 1:
 			
+			time_of_press += delta
+			print(time_of_press)
 			print("attack")
+			SwordHB.visible = true
+			await get_tree().create_timer(0.1).timeout
+			SwordHB.visible = false
 			
 			
 			Stance = 0
+		else: Stance = 1
+			
+			
+
+
 	for key in inputs.keys():	
 		if Input.is_action_pressed(key):
 			time_of_press += delta
-			print(time_of_press)
+			#print(time_of_press)
 	Global.PlayerPos = global_position
 	animations()
 

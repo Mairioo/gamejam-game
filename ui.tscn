@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bepackr1e8yy4" path="res://assets/Spirtes/UI/Meter.png" id="4_nltto"]
 [ext_resource type="Texture2D" uid="uid://dejl2kcrnph5t" path="res://assets/Spirtes/UI/DialogSampleSheet.png" id="7_waa4j"]
 [ext_resource type="Texture2D" uid="uid://hxlwnpub67lv" path="res://assets/Spirtes/UI/Textbox.png" id="8_ok7cu"]
+[ext_resource type="Texture2D" uid="uid://b50o6trdf8wr0" path="res://assets/Spirtes/Casettes/green_Casette.png" id="10_e2l4f"]
 [ext_resource type="SpriteFrames" uid="uid://coi1u46qk6jb7" path="res://assets/Portraits/Default.tres" id="10_irxef"]
+[ext_resource type="Texture2D" uid="uid://b8ao53wrn51f4" path="res://assets/Spirtes/Casettes/Generic_Casette.png" id="11_n5rqp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvb2n"]
 atlas = ExtResource("2_ok7cu")
@@ -335,6 +337,107 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_gs482"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spell1:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1044, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spell1:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(505, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spell2:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1044, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spell2:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(505, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_cxd00"]
+resource_name = "SpellSwap"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spell1:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1044, -0.25, 0, 0.25, 0, 1044, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spell1:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(505, -0.25, 0, 0.25, 0, 563, -0.083333336, -9.666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spell2:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(1044, 0, 0, 0.083333336, 0, 1044, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spell2:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(562, 0, 0, 0.083333336, -9.5, 505, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_etlur"]
+_data = {
+&"RESET": SubResource("Animation_gs482"),
+&"SpellSwap": SubResource("Animation_cxd00")
+}
+
 [node name="UI" type="CanvasLayer" unique_id=1756425304]
 script = ExtResource("1_m6e0p")
 
@@ -344,7 +447,7 @@ position = Vector2(1036, 518)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_grmq1")
 animation = &"charged"
-frame_progress = 0.5897573
+frame_progress = 0.6664169
 
 [node name="HPbar" type="AnimatedSprite2D" parent="." unique_id=466187558]
 texture_filter = 1
@@ -368,7 +471,7 @@ texture_progress = SubResource("AtlasTexture_jb4wf")
 [node name="Hit_Miss" type="AnimatedSprite2D" parent="." unique_id=1006278583]
 z_index = -1
 texture_filter = 1
-position = Vector2(994, 455)
+position = Vector2(985, 378)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_jb4wf")
 animation = &"Miss"
@@ -428,5 +531,20 @@ texture_filter = 1
 position = Vector2(5, 3)
 sprite_frames = ExtResource("10_irxef")
 animation = &"Neutral"
+
+[node name="Spell1" type="Sprite2D" parent="." unique_id=1114020810]
+z_index = -1
+position = Vector2(1044, 505)
+scale = Vector2(3, 3)
+texture = ExtResource("10_e2l4f")
+
+[node name="Spell2" type="Sprite2D" parent="." unique_id=1980721431]
+z_index = -1
+position = Vector2(1044, 505)
+scale = Vector2(3, 3)
+texture = ExtResource("11_n5rqp")
+
+[node name="CasetteSwap" type="AnimationPlayer" parent="." unique_id=2143176535]
+libraries/ = SubResource("AnimationLibrary_etlur")
 
 [connection signal="frame_changed" from="Hit_Miss" to="." method="_on_hit_miss_frame_changed"]

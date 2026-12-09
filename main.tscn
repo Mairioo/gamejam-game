@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://wn1rlvf4om1g" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://dpi20nxj3c70b" path="res://assets/Spirtes/testTile.png" id="2_4c57u"]
 [ext_resource type="Script" uid="uid://laag70grx0mf" path="res://camera.gd" id="5_4c57u"]
+[ext_resource type="PackedScene" uid="uid://du3nipvcwnmsg" path="res://Scenes/Projectiles/Longslash.tscn" id="5_dg77c"]
 [ext_resource type="PackedScene" uid="uid://sr3f3uqrlykc" path="res://ui.tscn" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://da1qp76aqmiyi" path="res://assets/Spirtes/Testtiles.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://bw8itlu0at114" path="res://Scripts/Classes/RhythmTilemap.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://c7nfhxlghakxc" path="res://temp_beat_label.gd" id="9_4c57u"]
+[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://basic_joe.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bh0egftxho7j0" path="res://camarea.tscn" id="11_efxa6"]
 
@@ -66,11 +68,14 @@ position = Vector2(619, 364)
 cooldown = NodePath("../cooldown")
 UI = NodePath("../UI")
 Camera = NodePath("Camera")
+Spell1 = ExtResource("11_dg77c")
+Spell2 = ExtResource("5_dg77c")
 
 [node name="Camera" type="Camera2D" parent="player" unique_id=510005819]
 position = Vector2(45, 12)
 position_smoothing_enabled = true
 script = ExtResource("5_4c57u")
+RANDOM_SHAKE_STRENGTH = 15.0
 
 [node name="UI" parent="." unique_id=1756425304 instance=ExtResource("6_7mycd")]
 
@@ -116,8 +121,9 @@ shape = SubResource("RectangleShape2D_dg77c")
 [node name="Marker2D" type="Marker2D" parent="Camarea" unique_id=163131106]
 position = Vector2(233, 21)
 
-[node name="Fire" parent="." unique_id=805557320 instance=ExtResource("11_dg77c")]
-position = Vector2(706, 357)
+[node name="Basic Joe" parent="." unique_id=750825242 node_paths=PackedStringArray("Camera") instance=ExtResource("10_4c57u")]
+position = Vector2(542, 347)
+Camera = NodePath("../player/Camera")
 
 [connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]
 
