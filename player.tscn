@@ -190,7 +190,7 @@ animations = [{
 [sub_resource type="GDScript" id="GDScript_ihtoo"]
 script/source = "extends Area2D
 
-@export var Damage: int = 50
+@export var Damage: int = 25
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jb4wf"]

@@ -30,11 +30,6 @@ func _process(_delta: float) -> void:
 func _report_beat():
 	if last_reported_beat < song_position_in_beats:
 		metronome.play()
-		
-		#print("Song posistion in seconds: ", song_position)
-		#print("last reported beat: ", last_reported_beat)
-		#print("song position in beats: ", song_position_in_beats)
-		#print("Global loop progress: ", Global.FullLoopProgress)
 		if measure > total_measures:
 			measure = 1
 		Global.beat.emit(song_position_in_beats)

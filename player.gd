@@ -2,7 +2,6 @@ extends CharacterBody2D
 @onready var sprite = $sprite
 @export var cooldown: Timer
 
-
 @onready var MoveSFX = $Move
 @onready var up = $DirectionChecker/Up
 @onready var down = $DirectionChecker/Down
@@ -19,8 +18,6 @@ var Stance: int = 0
 var CurrentState = ANIMATION_STATES.IDLE
 var time_of_press = 0.0
 const TILE_SIZE = 64
-const SPEED = 100400
-const JUMP_VELOCITY = -400.0
 var input_dir
 var can_move = true
 var inputs = {
@@ -29,22 +26,13 @@ var inputs = {
 	"left": Vector2.LEFT,
 	"right": Vector2.RIGHT
 }
-
-var arrowinputs = {
-	"arrow_up": Vector2.UP,
-	"arrow_down": Vector2.DOWN,
-	"arrow_left": Vector2.LEFT,
-	"arrow_right": Vector2.RIGHT
-}
-
 func set_pos():
 	position = position.snapped((Vector2.ONE * TILE_SIZE))
 	position -= Vector2.ONE * TILE_SIZE/2
 	sprite.offset.y = -TILE_SIZE/2
 func _ready() -> void:
 	await get_tree().process_frame
-#	cooldown.wait_time = Global.SecondsPerBeat / 2
-	#print(cooldown.wait_time)
+	cooldown.wait_time = Global.SecondsPerBeat / 1.25
 	set_pos()
 
 func _unhandled_input(event):
@@ -54,7 +42,7 @@ func _unhandled_input(event):
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
-					print(hit_val)
+					print("Hit window: ", time_of_press)
 					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
@@ -64,10 +52,27 @@ func _unhandled_input(event):
 					accuracy.text = key
 					return
 				else:
+					print("missed hit window: ", time_of_press)
 					UI.HitMissSprite.play("Miss")
 					time_of_press = 0
 					CurrentState = ANIMATION_STATES.MOVEFAIL
-
+func attack_aiming():
+	if Input.is_action_pressed("Attack"):
+		var delta_pos = get_viewport().get_mouse_position() - position
+		if abs(delta_pos.x) >= abs(delta_pos.y):
+			if delta_pos.x >= 0:
+				print("Right!")
+				BasicAttackIndicator.position = (Vector2.RIGHT * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+			else:
+				print("Left!")
+				BasicAttackIndicator.position = (Vector2.LEFT* TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+		else:
+			if delta_pos.y >= 0:
+				print("Down!")
+				BasicAttackIndicator.position = (Vector2.DOWN * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+			else:
+				print("Up!")
+				BasicAttackIndicator.position = (Vector2.UP * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
 func move(dir):
 	if dir == "right":
 		sprite.flip_h = 1
@@ -97,37 +102,17 @@ func _physics_process(delta: float) -> void:
 			BasicAttackIndicator.frame = int(Global.LoopProgress)
 	
 	if Stance == 1:
-		for dir in arrowinputs.keys():
-			if Input.is_action_just_pressed(dir):
-				BasicAttackIndicator.position = (arrowinputs[dir] * TILE_SIZE) - Vector2(0, TILE_SIZE/2)
-				
-		if Input.is_action_just_pressed("Attack"):
-
-			if BasicAttackIndicator.frame == 2 or BasicAttackIndicator.frame == 3: # MYRA CAN YOU MAKE THIS USE THE TIMING THINGIE YOU MADE I CANT FIGURE IT OUTTTT
-				$BasicAttackIndicator/Hitbos.visible = true
-				BasicAttackIndicator.play("Slash")
-				await get_tree().create_timer(0.1).timeout
-				Stance = 0
-				
-				$BasicAttackIndicator/Hitbos.visible = false
-				await BasicAttackIndicator.animation_finished
-				BasicAttackIndicator.play("Sword")
-			else:
-				#$BasicAttackIndicator/Hitbos.visible = true
-				CurrentState = ANIMATION_STATES.MOVEFAIL
-				await get_tree().create_timer(0.1).timeout
-				Stance = 0
-				#$BasicAttackIndicator/Hitbos.visible = false
-			
-	
+		attack_aiming()
+		
 	if Input.is_action_just_pressed("Attack"):
 		if Stance == 0:
 			Stance = 1
 		else:
 			Stance = 0
-	if Input.is_action_pressed("down") or Input.is_action_just_pressed("up"):
-		time_of_press += delta
-		print(time_of_press)
+	for key in inputs.keys():	
+		if Input.is_action_pressed(key):
+			time_of_press += delta
+			print(time_of_press)
 	Global.PlayerPos = global_position
 	animations()
 
@@ -151,7 +136,6 @@ func animations():
 			
 func _on_cooldown_timeout() -> void:
 	can_move = true
-
 
 func _on_yowch_box_area_entered(area: Area2D) -> void:
 	Camera.apply_shake()

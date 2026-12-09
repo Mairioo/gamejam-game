@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dvhmspamuuqhl"]
+
+[ext_resource type="Texture2D" uid="uid://dtarkx77rfvr0" path="res://icon.svg" id="1_7vosj"]
+[ext_resource type="Script" uid="uid://iof6sepmpto0" path="res://upgrade_template.gd" id="1_vx0dv"]
+
+[node name="background" type="ColorRect" unique_id=427770710]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -132.0
+offset_right = 237.0
+offset_bottom = 237.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1728327, 0.17283267, 0.17283267, 1)
+script = ExtResource("1_vx0dv")
+
+[node name="upgrade_name_label" type="Label" parent="." unique_id=250426851]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -86.5
+offset_top = 7.0
+offset_right = 86.5
+offset_bottom = 38.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+text = "UPGRADE NAME"
+
+[node name="upgrade_image" type="TextureRect" parent="." unique_id=94908636]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7vosj")
+
+[node name="price" type="Label" parent="." unique_id=629338568]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -19.5
+offset_top = -38.0
+offset_right = 20.5
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
