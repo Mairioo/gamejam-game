@@ -58,7 +58,7 @@ func _ready() -> void:
 	#await donetalking
 	sayline(\"I am currently holding a [color=deep_blue][shake]BOOMBOX.\")
 	await donetalking
-	sayline(\"I actaully think I am more of a [color=cyan][shake]HATSUNE MIKU[/shake][/color] fan myself.\")
+	sayline(\"e\")
 
 
 
@@ -112,7 +112,7 @@ position = Vector2(696, 332)
 scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_grmq1")
 autoplay = "default"
-frame_progress = 0.9783937
+frame_progress = 0.8641127
 
 [node name="Dialogue" type="Node2D" parent="." unique_id=1081774501]
 script = SubResource("GDScript_k6pkm")

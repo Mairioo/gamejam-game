@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://da1qp76aqmiyi" path="res://assets/Spirtes/Testtiles.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://bw8itlu0at114" path="res://Scripts/Classes/RhythmTilemap.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://c7nfhxlghakxc" path="res://temp_beat_label.gd" id="9_4c57u"]
-[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://basic_joe.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bh0egftxho7j0" path="res://camarea.tscn" id="11_efxa6"]
 
@@ -116,19 +115,6 @@ shape = SubResource("RectangleShape2D_dg77c")
 
 [node name="Marker2D" type="Marker2D" parent="Camarea" unique_id=163131106]
 position = Vector2(233, 21)
-
-[node name="Basic Joe" parent="." unique_id=750825242 node_paths=PackedStringArray("Camera") instance=ExtResource("10_4c57u")]
-position = Vector2(806, 286)
-Camera = NodePath("../player/Camera")
-MovementRange = 3
-damage = 25
-
-[node name="Basic Joe2" parent="." unique_id=1607020594 node_paths=PackedStringArray("Camera") instance=ExtResource("10_4c57u")]
-position = Vector2(413, 474)
-Camera = NodePath("../player/Camera")
-BeatsPerMove = 2
-TargetingDirection = 0
-damage = 25
 
 [node name="Fire" parent="." unique_id=805557320 instance=ExtResource("11_dg77c")]
 position = Vector2(706, 357)

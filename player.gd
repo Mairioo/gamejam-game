@@ -42,7 +42,7 @@ func _unhandled_input(event):
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
-					print("Hit window: ", time_of_press)
+					#print("Hit window: ", time_of_press)
 					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
@@ -52,27 +52,31 @@ func _unhandled_input(event):
 					accuracy.text = key
 					return
 				else:
-					print("missed hit window: ", time_of_press)
+					#print("missed hit window: ", time_of_press)
 					UI.HitMissSprite.play("Miss")
 					time_of_press = 0
 					CurrentState = ANIMATION_STATES.MOVEFAIL
+					
+
 func attack_aiming():
-	if Input.is_action_pressed("Attack"):
-		var delta_pos = get_viewport().get_mouse_position() - position
-		if abs(delta_pos.x) >= abs(delta_pos.y):
-			if delta_pos.x >= 0:
-				print("Right!")
-				BasicAttackIndicator.position = (Vector2.RIGHT * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
-			else:
-				print("Left!")
-				BasicAttackIndicator.position = (Vector2.LEFT* TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+	var delta_pos = get_global_mouse_position() - global_position
+	print(global_position)
+	if abs(delta_pos.x) >= abs(delta_pos.y):
+		if delta_pos.x >= 0:
+			#print("Right!")
+			BasicAttackIndicator.position = (Vector2.RIGHT * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
 		else:
-			if delta_pos.y >= 0:
-				print("Down!")
-				BasicAttackIndicator.position = (Vector2.DOWN * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
-			else:
-				print("Up!")
-				BasicAttackIndicator.position = (Vector2.UP * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+			#print("Left!")
+			BasicAttackIndicator.position = (Vector2.LEFT* TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+	else:
+		if delta_pos.y >= 0:
+			#print("Down!")
+			BasicAttackIndicator.position = (Vector2.DOWN * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+		else:
+			#print("Up!")
+			BasicAttackIndicator.position = (Vector2.UP * TILE_SIZE) - Vector2(0, TILE_SIZE/2.0)
+				
+				
 func move(dir):
 	if dir == "right":
 		sprite.flip_h = 1
@@ -107,7 +111,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Attack"):
 		if Stance == 0:
 			Stance = 1
-		else:
+		elif Stance == 1:
+			
+			print("attack")
+			
+			
 			Stance = 0
 	for key in inputs.keys():	
 		if Input.is_action_pressed(key):
