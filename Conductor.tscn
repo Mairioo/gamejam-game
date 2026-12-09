@@ -8,7 +8,6 @@
 stream = ExtResource("1_ii0ch")
 volume_db = -10.174
 autoplay = true
-parameters/looping = true
 script = ExtResource("1_dbxwv")
 bpm = 130
 
@@ -18,4 +17,5 @@ bpm = 130
 stream = ExtResource("3_rfu70")
 volume_db = -80.0
 
+[connection signal="finished" from="." to="." method="_on_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

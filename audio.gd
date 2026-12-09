@@ -59,3 +59,8 @@ func _on_timer_timeout() -> void:
 		beats_before_start.start()
 		
 	_report_beat()
+
+func _on_finished() -> void:
+	song_position_in_beats = 1
+	last_reported_beat = 1
+	play()
