@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dtarkx77rfvr0" path="res://icon.svg" id="1_7vosj"]
 [ext_resource type="Script" uid="uid://iof6sepmpto0" path="res://upgrade_template.gd" id="1_vx0dv"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vx0dv"]
+bg_color = Color(0.27450982, 0.7647059, 0.29803923, 1)
+
 [node name="background" type="ColorRect" unique_id=427770710]
 anchors_preset = 8
 anchor_left = 0.5
@@ -46,19 +49,30 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_7vosj")
 
-[node name="price" type="Label" parent="." unique_id=629338568]
+[node name="buy_button" type="Button" parent="." unique_id=1760997572]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -19.5
-offset_top = -38.0
-offset_right = 20.5
+offset_left = -112.5
+offset_top = -57.0
+offset_right = 112.5
 offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_vx0dv")
+text = "PURCHASE"
+
+[node name="price" type="Label" parent="buy_button" unique_id=629338568]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
 text = "0"
 horizontal_alignment = 1
