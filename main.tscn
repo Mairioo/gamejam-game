@@ -130,6 +130,9 @@ position = Vector2(233, 21)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Camarea" unique_id=1065022186]
 
+[node name="enemy_spawner" type="Node" parent="." unique_id=1534506246]
+script = ExtResource("13_ycdy4")
+
 [connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]
 
 [editable path="Camarea"]

@@ -40,7 +40,6 @@ func _ready() -> void:
 	Global.beat.connect(countdown)
 
 func countdown(position):
-
 	BeatCountdown -= 1
 	if BeatCountdown == 0:
 		BeatCountdown = BeatsPerMove
@@ -48,6 +47,7 @@ func countdown(position):
 func set_pos():
 	global_position = global_position.snapped((Vector2.ONE * TILE_SIZE/2))
 	#position -= Vector2.ONE * TILE_SIZE/2
+
 
 func _process(_delta: float) -> void:
 	set_pos()
