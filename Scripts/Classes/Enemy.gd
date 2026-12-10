@@ -1,5 +1,7 @@
 class_name GenericEnemy extends CharacterBody2D
 
+
+var indicatoroffset: Vector2
 @export var HpBar: TextureProgressBar
 @export var Camera: Camera2D
 
@@ -11,6 +13,8 @@ class_name GenericEnemy extends CharacterBody2D
 @export_category("Visualssauhufahsuf")
 @export var TargetSprite: Sprite2D
 @export var Sprite: AnimatedSprite2D
+
+
 
 @export_category("numberssss")
 @export var damage: int
@@ -29,6 +33,7 @@ var BeatCountdown = BeatsPerMove
 var Iframes: int = 60
 
 func _ready() -> void:
+	TargetSprite.position = position
 	HpBar.max_value = BaseHP
 	HP = BaseHP
 	BeatCountdown = BeatsPerMove
@@ -73,30 +78,39 @@ func _process(_delta: float) -> void:
 			HP -= Hitbox.get_overlapping_areas()[0].Damage
 
 	
-	TargetSprite.global_position = target_pos
+	TargetSprite.position = indicatoroffset * TILE_SIZE
+	print(target_pos)
 	if BeatCountdown == 1:
 		TargetSprite.visible = true
 		match TargetingDirection:
 			0:
 				if global_position.y > Global.PlayerPos.y:
+					indicatoroffset = Vector2.UP
 					target_pos = Vector2(position.x, position.y - (TILE_SIZE * MovementRange))
 				elif global_position.y < Global.PlayerPos.y:
+					indicatoroffset = Vector2.DOWN
 					target_pos = Vector2(position.x, position.y + (TILE_SIZE * MovementRange))
 				else:
 					if global_position.x > Global.PlayerPos.x:
+						indicatoroffset = Vector2.LEFT
 						target_pos = Vector2(position.x - (TILE_SIZE * MovementRange), position.y)
 					elif global_position.x < Global.PlayerPos.x:
+						indicatoroffset = Vector2.RIGHT
 						target_pos = Vector2(position.x + (TILE_SIZE * MovementRange), position.y)
 
 			1:
 				if global_position.x > Global.PlayerPos.x:
+					indicatoroffset = Vector2.LEFT
 					target_pos = Vector2(position.x - (TILE_SIZE * MovementRange), position.y)
 				elif global_position.x < Global.PlayerPos.x:
+					indicatoroffset = Vector2.RIGHT
 					target_pos = Vector2(position.x + (TILE_SIZE * MovementRange), position.y)
 				else:
 					if global_position.y > Global.PlayerPos.y:
+						indicatoroffset = Vector2.UP
 						target_pos = Vector2(position.x, position.y - (TILE_SIZE * MovementRange))
 					elif global_position.y < Global.PlayerPos.y:
+						indicatoroffset = Vector2.DOWN
 						target_pos = Vector2(position.x, position.y + (TILE_SIZE * MovementRange))
 
 	else:

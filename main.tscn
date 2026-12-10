@@ -9,9 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://da1qp76aqmiyi" path="res://assets/Spirtes/Testtiles.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://bw8itlu0at114" path="res://Scripts/Classes/RhythmTilemap.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://c7nfhxlghakxc" path="res://temp_beat_label.gd" id="9_4c57u"]
-[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://basic_joe.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://Scenes/Characters/basic_joe.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bh0egftxho7j0" path="res://camarea.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://b15cxj6qasrmp" path="res://Scenes/Characters/speedy_joe.tscn" id="13_ycdy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_efxa6"]
 texture = ExtResource("2_4c57u")
@@ -111,11 +112,12 @@ wait_time = 0.2
 one_shot = true
 
 [node name="Camarea" parent="." unique_id=1501408686 node_paths=PackedStringArray("Target", "Wall", "Camera") instance=ExtResource("11_efxa6")]
+top_level = true
 position = Vector2(861, -280)
 Target = NodePath("Marker2D")
 Wall = NodePath("StaticBody2D")
 SpawnEnemies = true
-enemies = Array[PackedScene]([ExtResource("10_4c57u"), ExtResource("10_4c57u")])
+enemies = Array[PackedScene]([ExtResource("10_4c57u"), ExtResource("13_ycdy4")])
 enemyPos = Array[Vector2]([Vector2(865, -290), Vector2(865, -225)])
 Camera = NodePath("../player/Camera")
 

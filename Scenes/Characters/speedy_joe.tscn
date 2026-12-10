@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b15cxj6qasrmp"]
+
+[ext_resource type="Script" uid="uid://b0sumigxr0yuh" path="res://Scripts/Classes/Enemy.gd" id="1_0o253"]
+[ext_resource type="Texture2D" uid="uid://bjui5cvevvp2p" path="res://assets/Spirtes/speedemy.png" id="2_0o253"]
+[ext_resource type="Texture2D" uid="uid://daqrj5b1ardd5" path="res://assets/Spirtes/Enemytest.png" id="3_pkhob"]
+[ext_resource type="Texture2D" uid="uid://c4tujth604gvp" path="res://assets/Spirtes/EnemyHPbar.png" id="4_abmgv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxqe4"]
+atlas = ExtResource("2_0o253")
+region = Rect2(184, 92, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkhob"]
+atlas = ExtResource("2_0o253")
+region = Rect2(92, 0, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abmgv"]
+atlas = ExtResource("2_0o253")
+region = Rect2(184, 0, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjrpx"]
+atlas = ExtResource("2_0o253")
+region = Rect2(0, 92, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_il8mi"]
+atlas = ExtResource("2_0o253")
+region = Rect2(184, 92, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnwsh"]
+atlas = ExtResource("2_0o253")
+region = Rect2(0, 0, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shi36"]
+atlas = ExtResource("2_0o253")
+region = Rect2(0, 184, 92, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grmq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxqe4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkhob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abmgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjrpx")
+}],
+"loop": 0,
+"name": &"Die",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_il8mi")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnwsh")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shi36")
+}],
+"loop": 1,
+"name": &"MoveReady",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ci8qw"]
+atlas = ExtResource("3_pkhob")
+region = Rect2(0, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb4wf"]
+atlas = SubResource("AtlasTexture_ci8qw")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqawr"]
+
+[node name="Basic Joe" type="CharacterBody2D" unique_id=750825242 node_paths=PackedStringArray("HpBar", "TargetSprite", "Sprite", "Hitbox")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_0o253")
+HpBar = NodePath("HPbar")
+BeatsPerMove = 2
+TargetingDirection = 0
+TargetSprite = NodePath("Indicator")
+Sprite = NodePath("EnemySprite")
+damage = 20
+BaseHP = 75
+Hitbox = NodePath("Hitbox")
+metadata/_custom_type_script = "uid://b0sumigxr0yuh"
+
+[node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=156857762]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_grmq1")
+animation = &"Die"
+
+[node name="Indicator" type="Sprite2D" parent="." unique_id=1238956436]
+modulate = Color(1, 0, 0, 1)
+z_index = 10
+texture_filter = 1
+position = Vector2(2, 2)
+texture = SubResource("AtlasTexture_jb4wf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1225620359]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=274338152]
+shape = SubResource("RectangleShape2D_bqawr")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1114327051]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2096631293]
+shape = SubResource("RectangleShape2D_bqawr")
+
+[node name="HPbar" type="TextureProgressBar" parent="." unique_id=2004862019]
+visible = false
+texture_filter = 1
+offset_left = -46.0
+offset_top = -74.0
+offset_right = 50.0
+offset_bottom = 22.0
+value = 100.0
+texture_progress = ExtResource("4_abmgv")
