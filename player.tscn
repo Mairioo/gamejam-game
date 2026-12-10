@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c5duqn30xr14v" path="res://assets/Spirtes/Player/filledin.webp" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cyk2cmovfc7fu" path="res://assets/Spirtes/Slash.png" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://du2y8sg2qkf1o" path="res://assets/Spirtes/Player/PlayerTargetIndicator.png" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://ccvfdbxekgavy" path="res://assets/Spirtes/Player/PlayerTargetIndicator-sheet.png" id="5_1jxqw"]
 [ext_resource type="AudioStream" uid="uid://bbcpsi4sixka2" path="res://music/metronome.wav" id="5_sweqy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
@@ -142,6 +143,14 @@ region = Rect2(0, 96, 96, 96)
 atlas = ExtResource("3_hqtel")
 region = Rect2(96, 96, 96, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tmop"]
+atlas = ExtResource("5_1jxqw")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ahtn"]
+atlas = ExtResource("5_1jxqw")
+region = Rect2(192, 0, 96, 96)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
 atlas = ExtResource("3_i3pqv")
 region = Rect2(96, 0, 96, 96)
@@ -168,6 +177,23 @@ animations = [{
 "loop": 0,
 "name": &"Slash",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tmop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tmop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tmop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ahtn")
+}],
+"loop": 1,
+"name": &"Spell",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -239,7 +265,8 @@ hit_from_inside = true
 [node name="BasicAttackIndicator" type="AnimatedSprite2D" parent="." unique_id=1886671486]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"Sword"
+animation = &"Spell"
+autoplay = "Sword"
 
 [node name="Hitbos" type="Area2D" parent="BasicAttackIndicator" unique_id=1139635874]
 visible = false

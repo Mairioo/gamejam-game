@@ -1,6 +1,6 @@
 class_name GenericEnemy extends CharacterBody2D
 
-
+var dead: bool = false
 var indicatoroffset: Vector2
 @export var HpBar: TextureProgressBar
 @export var Camera: Camera2D
@@ -17,6 +17,7 @@ var indicatoroffset: Vector2
 
 
 @export_category("numberssss")
+@export var net_worth: float = 1.5
 @export var damage: int
 @export var BaseHP: int = 100
 var HP: int
@@ -64,6 +65,9 @@ func _process(_delta: float) -> void:
 		Sprite.play("Die")
 		await Sprite.animation_finished
 		queue_free()
+		
+		if not dead: Global.Money += net_worth + snapped(randf_range(-0.5, 0.5), 0.1)
+		dead = true
 	
 	if Iframes >= 0:
 		Iframes -= 1

@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b50o6trdf8wr0" path="res://assets/Spirtes/Casettes/green_Casette.png" id="10_e2l4f"]
 [ext_resource type="SpriteFrames" uid="uid://coi1u46qk6jb7" path="res://assets/Portraits/Default.tres" id="10_irxef"]
 [ext_resource type="Texture2D" uid="uid://b8ao53wrn51f4" path="res://assets/Spirtes/Casettes/Generic_Casette.png" id="11_n5rqp"]
+[ext_resource type="Texture2D" uid="uid://c4dbu0elepeb3" path="res://assets/Spirtes/UI/dollah.png" id="12_n5rqp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvb2n"]
 atlas = ExtResource("2_ok7cu")
@@ -447,7 +448,7 @@ position = Vector2(1036, 518)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_grmq1")
 animation = &"charged"
-frame_progress = 0.7550603
+frame_progress = 0.8057747
 
 [node name="HPbar" type="AnimatedSprite2D" parent="." unique_id=466187558]
 texture_filter = 1
@@ -546,5 +547,20 @@ texture = ExtResource("11_n5rqp")
 
 [node name="CasetteSwap" type="AnimationPlayer" parent="." unique_id=2143176535]
 libraries/ = SubResource("AnimationLibrary_etlur")
+
+[node name="Dollah" type="Sprite2D" parent="." unique_id=1909240427]
+position = Vector2(153, 210)
+scale = Vector2(2, 2)
+texture = ExtResource("12_n5rqp")
+
+[node name="Money" type="RichTextLabel" parent="Dollah" unique_id=798865722]
+offset_left = -6.5
+offset_top = -14.5
+offset_right = 329.0
+offset_bottom = 25.5
+theme_override_colors/default_color = Color(0.21568628, 0.5803922, 0.43137255, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[shake]0.00"
 
 [connection signal="frame_changed" from="Hit_Miss" to="." method="_on_hit_miss_frame_changed"]

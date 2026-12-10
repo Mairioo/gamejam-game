@@ -17,6 +17,7 @@ var tween:Tween
 
 func _process(_delta: float) -> void:
 	
+	$Dollah/Money.text = str("[shake]", str(Global.Money))
 	$Spell1.texture = Casette1
 	$Spell2.texture = Casette2
 	

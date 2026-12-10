@@ -1,5 +1,7 @@
 extends Node
 
+var Money: float = 0.0
+
 var BPM: float = 130
 var SecondsPerBeat: float = 60/BPM
 # hit windows are counted in seconds.

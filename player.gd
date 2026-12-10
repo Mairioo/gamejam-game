@@ -137,10 +137,12 @@ func _physics_process(delta: float) -> void:
 			BasicAttackIndicator.visible = false
 		1:
 			attack_aiming()
+			BasicAttackIndicator.animation = "Sword"
 			BasicAttackIndicator.visible = true
 			BasicAttackIndicator.frame = int(Global.LoopProgress)
 		2:
 			attack_aiming()
+			BasicAttackIndicator.animation = "Spell"
 			BasicAttackIndicator.visible = true
 			BasicAttackIndicator.frame = int(Global.LoopProgress)
 
