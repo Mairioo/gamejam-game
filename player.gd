@@ -120,12 +120,17 @@ func _physics_process(delta: float) -> void:
 			UI.Casette1 = Global.Cassettes["fire"]
 		Global.Spells['Slash']:
 			UI.Casette1 = Global.Cassettes["slash"]
+		Global.Spells["Null"]:
+			UI.Casette1 = Global.Cassettes["null"]
 			
 	match Spell1:
 		Global.Spells['Fire']:
 			UI.Casette2 = Global.Cassettes["fire"]
 		Global.Spells['Slash']:
 			UI.Casette2 = Global.Cassettes["slash"]
+		Global.Spells["Null"]:
+			UI.Casette2 = Global.Cassettes["null"]
+			
 	
 	match Stance:
 		0:

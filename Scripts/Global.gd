@@ -32,12 +32,14 @@ var EquippedSpell: int = 1
 #- CASETTES -------------------------------
 const Cassettes = {
 	"fire": preload("res://assets/Spirtes/Casettes/green_Casette8.png"),
-	"slash": preload("res://assets/Spirtes/Casettes/green_Casette1.png")
+	"slash": preload("res://assets/Spirtes/Casettes/green_Casette1.png"),
+	"null": preload("res://assets/Spirtes/Casettes/green_Casette5.png")
 }
 
 const Spells = {
 	"Fire": preload("res://Scenes/Projectiles/fire.tscn"),
-	"Slash": preload("res://Scenes/Projectiles/Longslash.tscn")
+	"Slash": preload("res://Scenes/Projectiles/Longslash.tscn"),
+	"Null": preload("res://Scenes/Projectiles/null.tscn")
 }
 
 

@@ -12,6 +12,8 @@ var last_reported_beat = 1
 var measure = 1
 var closest = 0.0
 
+signal bop
+
 func _ready() -> void:
 	#play()
 	seconds_per_beat = 60.0 / bpm
@@ -36,6 +38,7 @@ func _report_beat():
 		Global.measures.emit(measure)
 		last_reported_beat = song_position_in_beats
 		measure += 1
+		bop.emit()
 
 func play_beat_offset(num):
 	beats_before_start = num

@@ -41,9 +41,11 @@ func countdown(position):
 		BeatCountdown = BeatsPerMove
 
 func set_pos():
-	position = position.snapped((Vector2.ONE * TILE_SIZE/2))
+	global_position = global_position.snapped((Vector2.ONE * TILE_SIZE/2))
+	#position -= Vector2.ONE * TILE_SIZE/2
 
 func _process(_delta: float) -> void:
+	set_pos()
 	if HP > 0:
 		if TargetSprite.visible and Iframes <= 0:
 			Sprite.play("MoveReady")

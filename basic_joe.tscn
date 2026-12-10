@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0sumigxr0yuh" path="res://Scripts/Classes/Enemy.gd" id="1_dgp88"]
 [ext_resource type="Texture2D" uid="uid://daqrj5b1ardd5" path="res://assets/Spirtes/Enemytest.png" id="2_bqawr"]
+[ext_resource type="Texture2D" uid="uid://bwaixp2j5unby" path="res://assets/Spirtes/Enemy.png" id="3_70jjc"]
 [ext_resource type="Texture2D" uid="uid://c4tujth604gvp" path="res://assets/Spirtes/EnemyHPbar.png" id="3_bqawr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70jjc"]
@@ -25,12 +26,12 @@ atlas = ExtResource("2_bqawr")
 region = Rect2(192, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ssnqi"]
-atlas = ExtResource("2_bqawr")
-region = Rect2(0, 0, 96, 96)
+atlas = ExtResource("3_70jjc")
+region = Rect2(0, 0, 92, 92)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ftqd8"]
-atlas = ExtResource("2_bqawr")
-region = Rect2(96, 0, 96, 96)
+atlas = ExtResource("3_70jjc")
+region = Rect2(184, 0, 92, 92)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_grmq1"]
 animations = [{
@@ -98,7 +99,7 @@ metadata/_custom_type_script = "uid://b0sumigxr0yuh"
 [node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=156857762]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_grmq1")
-animation = &"Die"
+animation = &"MoveReady"
 
 [node name="Indicator" type="Sprite2D" parent="." unique_id=1238956436]
 modulate = Color(1, 0, 0, 1)

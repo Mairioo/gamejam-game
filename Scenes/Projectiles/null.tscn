@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://den4beu25gel2"]
+
+[ext_resource type="Texture2D" uid="uid://dv1so2jjm0ppq" path="res://assets/Spirtes/Casettes/green_Casette5.png" id="1_miqd1"]
+[ext_resource type="Texture2D" uid="uid://db3ep1u1chvr2" path="res://assets/Spirtes/HitEffects/Projectile1.png" id="2_miqd1"]
+[ext_resource type="Script" uid="uid://bqyao1a0m8x7f" path="res://Scripts/Classes/Projectile.gd" id="3_i5kad"]
+
+[sub_resource type="GDScript" id="GDScript_efxa6"]
+script/source = "extends Node2D
+
+@export var MeterCost: int
+
+
+@export var Cassette: Texture2D
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj38w"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5kad"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0km8"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we0my"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axely"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a88wf"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxthr"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wv23t"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxfv7"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gn4k"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bwex"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r07j"]
+atlas = ExtResource("2_miqd1")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jb4wf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj38w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5kad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0km8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we0my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axely")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a88wf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxthr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wv23t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxfv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gn4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bwex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r07j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj38w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5kad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0km8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we0my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axely")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a88wf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxthr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wv23t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxfv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gn4k")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_8hp0o"]
+script/source = "extends Area2D
+
+@export var Damage: int
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grmq1"]
+
+[node name="Fire" type="Node2D" unique_id=805557320]
+top_level = true
+rotation = -0.0020748924
+script = SubResource("GDScript_efxa6")
+MeterCost = 20
+Cassette = ExtResource("1_miqd1")
+
+[node name="Projectile4" type="AnimatedSprite2D" parent="." unique_id=1260050012]
+texture_filter = 1
+position = Vector2(-32.19912, 95.933395)
+sprite_frames = SubResource("SpriteFrames_jb4wf")
+autoplay = "default"
+frame = 21
+frame_progress = 1.0
+script = ExtResource("3_i5kad")
+KillOnFinish = true
+Rotate = false
+metadata/_custom_type_script = "uid://bqyao1a0m8x7f"
+
+[node name="Collision" type="Area2D" parent="Projectile4" unique_id=100621829]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_8hp0o")
+Damage = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile4/Collision" unique_id=1212519707]
+shape = SubResource("CircleShape2D_grmq1")
+
+[node name="Projectile5" type="AnimatedSprite2D" parent="." unique_id=1151799014]
+texture_filter = 1
+position = Vector2(95.81721, 88.199)
+sprite_frames = SubResource("SpriteFrames_jb4wf")
+autoplay = "default"
+frame = 21
+frame_progress = 1.0
+script = ExtResource("3_i5kad")
+KillOnFinish = true
+Rotate = false
+metadata/_custom_type_script = "uid://bqyao1a0m8x7f"
+
+[node name="Collision" type="Area2D" parent="Projectile5" unique_id=1168641601]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_8hp0o")
+Damage = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile5/Collision" unique_id=1789795987]
+shape = SubResource("CircleShape2D_grmq1")
+
+[node name="Projectile7" type="AnimatedSprite2D" parent="." unique_id=1996643046]
+texture_filter = 1
+position = Vector2(88.199005, -95.81721)
+sprite_frames = SubResource("SpriteFrames_jb4wf")
+autoplay = "default"
+frame = 21
+frame_progress = 1.0
+script = ExtResource("3_i5kad")
+KillOnFinish = true
+Rotate = false
+metadata/_custom_type_script = "uid://bqyao1a0m8x7f"
+
+[node name="Collision" type="Area2D" parent="Projectile7" unique_id=586890323]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_8hp0o")
+Damage = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile7/Collision" unique_id=194694806]
+shape = SubResource("CircleShape2D_grmq1")
+
+[node name="Projectile8" type="AnimatedSprite2D" parent="." unique_id=956797410]
+texture_filter = 1
+position = Vector2(-39.81732, -88.0828)
+sprite_frames = SubResource("SpriteFrames_jb4wf")
+autoplay = "default"
+frame = 21
+frame_progress = 1.0
+script = ExtResource("3_i5kad")
+KillOnFinish = true
+Rotate = false
+metadata/_custom_type_script = "uid://bqyao1a0m8x7f"
+
+[node name="Collision" type="Area2D" parent="Projectile8" unique_id=566092478]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_8hp0o")
+Damage = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile8/Collision" unique_id=2069617104]
+shape = SubResource("CircleShape2D_grmq1")
+
+[connection signal="animation_finished" from="Projectile4" to="Projectile4" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Projectile5" to="Projectile5" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Projectile7" to="Projectile7" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Projectile8" to="Projectile8" method="_on_animation_finished"]
