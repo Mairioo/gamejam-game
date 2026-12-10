@@ -14,6 +14,8 @@ var FullLoopProgress: float
 
 var MeterValue = 0
 
+
+
 var PlayerPos: Vector2
 #- Camera Jam -----------------------------
 var CameraOverriden: bool = false
@@ -27,10 +29,15 @@ signal beat(position)
 signal measures(position)
 
 var EquippedSpell: int = 1
-
+#- CASETTES -------------------------------
+const Cassettes = {
+	"fire": preload("res://assets/Spirtes/Casettes/green_Casette8.png"),
+	"slash": preload("res://assets/Spirtes/Casettes/green_Casette1.png")
+}
 
 const Spells = {
-	"Generic": preload("res://Scenes/Projectiles/fire.tscn")
+	"Fire": preload("res://Scenes/Projectiles/fire.tscn"),
+	"Slash": preload("res://Scenes/Projectiles/Longslash.tscn")
 }
 
 

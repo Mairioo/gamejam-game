@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://du3nipvcwnmsg"]
 
+[ext_resource type="Texture2D" uid="uid://cge5n1f6g5k55" path="res://assets/Spirtes/Casettes/green_Casette1.png" id="1_m3c3m"]
 [ext_resource type="Texture2D" uid="uid://ddhgfmx332u0v" path="res://assets/Spirtes/bigslice.png" id="1_u766o"]
 [ext_resource type="Script" uid="uid://bqyao1a0m8x7f" path="res://Scripts/Classes/Projectile.gd" id="2_m3c3m"]
 
@@ -7,6 +8,8 @@
 script/source = "extends Node2D
 
 @export var MeterCost: int
+
+@export var Cassette: Texture2D
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m3c3m"]
@@ -73,6 +76,7 @@ top_level = true
 rotation = -0.0020748924
 script = SubResource("GDScript_efxa6")
 MeterCost = 20
+Cassette = ExtResource("1_m3c3m")
 
 [node name="Projectile" type="AnimatedSprite2D" parent="." unique_id=1380803538]
 texture_filter = 1

@@ -7,6 +7,8 @@ extends CanvasLayer
 
 @onready var HPMeter = $HPbar/HpBar
 
+@onready var Casette1: Texture2D
+@onready var Casette2: Texture2D
 
 var EquippedSpell: bool = false
 
@@ -14,6 +16,10 @@ var tween:Tween
 
 
 func _process(_delta: float) -> void:
+	
+	$Spell1.texture = Casette1
+	$Spell2.texture = Casette2
+	
 	HPMeter.value = Global.HP
 	sprite.frame = int(Global.LoopProgress)
 	if Meter.value == Meter.max_value:

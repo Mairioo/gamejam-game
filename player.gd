@@ -2,6 +2,8 @@ extends CharacterBody2D
 @onready var sprite = $sprite
 @export var cooldown: Timer
 
+
+
 @onready var MoveSFX = $Move
 @onready var up = $DirectionChecker/Up
 @onready var down = $DirectionChecker/Down
@@ -112,6 +114,18 @@ func move(dir):
 				position += inputs[dir] * TILE_SIZE
 				
 func _physics_process(delta: float) -> void:
+	
+	match Spell2:
+		Global.Spells['Fire']:
+			UI.Casette1 = Global.Cassettes["fire"]
+		Global.Spells['Slash']:
+			UI.Casette1 = Global.Cassettes["slash"]
+			
+	match Spell1:
+		Global.Spells['Fire']:
+			UI.Casette2 = Global.Cassettes["fire"]
+		Global.Spells['Slash']:
+			UI.Casette2 = Global.Cassettes["slash"]
 	
 	match Stance:
 		0:
