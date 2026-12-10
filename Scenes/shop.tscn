@@ -1,7 +1,18 @@
 [gd_scene format=3 uid="uid://ddyv7w1qdsie7"]
 
 [ext_resource type="Texture2D" uid="uid://cv14hjm87na5o" path="res://assets/Spirtes/UI/shopbg.png" id="1_2shtd"]
+[ext_resource type="Texture2D" uid="uid://mtjbulc5o31v" path="res://assets/Spirtes/UI/Sprite-0019.png" id="1_ymrm4"]
 [ext_resource type="Texture2D" uid="uid://87ia000x701n" path="res://assets/Spirtes/UI/shooptextbox.png" id="2_io27d"]
+[ext_resource type="Texture2D" uid="uid://ccga8bxvtk63" path="res://assets/Spirtes/Casettes/green_Casette8.png" id="2_s8dlv"]
+[ext_resource type="Script" uid="uid://62stptji1sy5" path="res://Scenes/cassetteequipable.gd" id="3_5xp22"]
+[ext_resource type="PackedScene" uid="uid://lp4emkj808jn" path="res://Scenes/shopcasette.tscn" id="3_io27d"]
+[ext_resource type="Texture2D" uid="uid://b8ao53wrn51f4" path="res://assets/Spirtes/Casettes/Generic_Casette.png" id="3_tyrku"]
+[ext_resource type="Texture2D" uid="uid://c4dbu0elepeb3" path="res://assets/Spirtes/UI/dollah.png" id="4_fdj0q"]
+[ext_resource type="Texture2D" uid="uid://dv1so2jjm0ppq" path="res://assets/Spirtes/Casettes/green_Casette5.png" id="4_s8dlv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grmq1"]
+atlas = ExtResource("1_ymrm4")
+region = Rect2(128, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_io27d"]
 atlas = ExtResource("1_2shtd")
@@ -50,15 +61,27 @@ script/source = "extends Node2D
 
 signal donetalking
 
+const PossibleLines: Array = [
+	\"...what???\",
+	\"How's your mental health psych horror themes going? What if you're currently suffocating in a toy chest...?\",
+	\"I saw this game the other day, you like, clicked on this weird pink-red haired singer thing...\",
+	\"Shut up. I hope you get [shake]SHOT[/shake] by a [shake]RAT[/shake].        ...Just kidding! [shake]please buy my stuff\",
+	\"glorpung\",
+	\"Always check for understanding! Do you [color=green]UNDERSTAND the CONCEPT OF LOVE?\",
+	\" 'okay...' \",
+	\"My coffee was too black and too strong this morning...\",
+	\"Never take shortcuts in life, unless you're the [color=teal][wave]Shortcutter!\",
+	\"The BPM's 120, right? No? Wait, so I messed up somewhere? No, it's NOT 120? what... what is it then???\",
+	\"I saw this documentary about lizards, and it was just 'watch the male lizard practice his new rhythms' for 2 hours.\"
+	
+]
+	
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	await get_tree().create_timer(1).timeout
-	#sayline(\"Yo octo theres hit windows now (feel free to tweak em, the hit windows are in seconds) and movement delay to get rid of spamming!.\",\"Base\",\"Happy\")
-	#await donetalking
-	sayline(\"I am currently holding a [color=deep_blue][shake]BOOMBOX[/shake][/color].\")
-	await donetalking
-	sayline(\"e\")
+func _process(_delta: float) -> void:
+	$\"../Moolah/$$\".text = str(Global.Money)
+
+
+
 
 
 
@@ -76,11 +99,19 @@ func sayline(Line: String):
 		Text.visible_characters += 1
 		await get_tree().create_timer(0.05).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(2).timeout
 
 	Textbox.visible = false
 	
 	donetalking.emit()
+
+
+func _on_talk_pressed() -> void:
+	$\"../Talk\".disabled = true
+	sayline(PossibleLines[randi_range(0, len(PossibleLines) -1)])
+	#sayline(PossibleLines[-1])
+	await donetalking
+	$\"../Talk\".disabled = false
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tyrku"]
@@ -107,17 +138,51 @@ animations = [{
 
 [node name="Shop" type="CanvasLayer" unique_id=539639769]
 
+[node name="Player" type="TextureRect" parent="." unique_id=995203550]
+z_index = 5
+offset_left = 5.0
+offset_top = 376.0
+offset_right = 133.0
+offset_bottom = 504.0
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_grmq1")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Player" unique_id=1881945980]
+z_index = -1
+layout_mode = 0
+offset_left = 28.0
+offset_top = -79.0
+offset_right = 127.5
+offset_bottom = 63.5
+
+[node name="OwnedCassettes" type="VBoxContainer" parent="Player/ScrollContainer" unique_id=1845302225]
+layout_mode = 2
+
+[node name="Cassette" type="TextureButton" parent="Player/ScrollContainer/OwnedCassettes" unique_id=811989785]
+layout_mode = 2
+texture_normal = ExtResource("3_tyrku")
+script = ExtResource("3_5xp22")
+
+[node name="Cassette2" type="TextureButton" parent="Player/ScrollContainer/OwnedCassettes" unique_id=1757286684]
+layout_mode = 2
+texture_normal = ExtResource("2_s8dlv")
+
+[node name="Cassette3" type="TextureButton" parent="Player/ScrollContainer/OwnedCassettes" unique_id=1347634819]
+layout_mode = 2
+texture_normal = ExtResource("4_s8dlv")
+
 [node name="BG" type="AnimatedSprite2D" parent="." unique_id=1288056969]
 position = Vector2(696, 332)
 scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_grmq1")
 autoplay = "default"
-frame_progress = 0.94977015
+frame_progress = 0.92721516
 
 [node name="Dialogue" type="Node2D" parent="." unique_id=1081774501]
 script = SubResource("GDScript_k6pkm")
 
 [node name="textbox" type="AnimatedSprite2D" parent="Dialogue" unique_id=1772753686]
+visible = false
 texture_filter = 1
 position = Vector2(413, 683.00006)
 scale = Vector2(3.5, 3.5)
@@ -139,3 +204,54 @@ scroll_active = false
 [node name="Items" type="HBoxContainer" parent="." unique_id=278766226]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Shopcasette" parent="." unique_id=1859949199 instance=ExtResource("3_io27d")]
+offset_left = 310.0
+offset_top = 399.0
+offset_right = 377.0
+offset_bottom = 466.0
+Price = 999.99
+Description = "the BEST casette ever!!!"
+
+[node name="Shopcasette2" parent="." unique_id=166430410 instance=ExtResource("3_io27d")]
+offset_left = 621.0
+offset_top = 420.0
+offset_right = 688.0
+offset_bottom = 487.0
+Price = 0.5
+Description = "...the other one."
+
+[node name="Shopcasette3" parent="." unique_id=1668826865 instance=ExtResource("3_io27d")]
+offset_left = 939.0
+offset_top = 409.0
+offset_right = 1006.0
+offset_bottom = 476.0
+Price = 0.1
+Description = "...the OTHER... other one"
+
+[node name="Talk" type="Button" parent="." unique_id=135927026]
+offset_left = 879.0
+offset_top = 52.0
+offset_right = 1118.0
+offset_bottom = 111.0
+text = "Talk"
+
+[node name="Moolah" type="TextureRect" parent="." unique_id=718293488]
+offset_left = 541.0
+offset_top = 10.0
+offset_right = 605.0
+offset_bottom = 74.0
+scale = Vector2(2, 2)
+texture = ExtResource("4_fdj0q")
+
+[node name="$$" type="RichTextLabel" parent="Moolah" unique_id=935903909]
+layout_mode = 0
+offset_left = 22.5
+offset_top = 21.0
+offset_right = 190.5
+offset_bottom = 61.0
+theme_override_colors/default_color = Color(0.21568628, 0.5803922, 0.43137255, 1)
+text = "YOU'RE BROKE!!!!"
+
+[connection signal="pressed" from="Player/ScrollContainer/OwnedCassettes/Cassette" to="Player/ScrollContainer/OwnedCassettes/Cassette" method="_on_pressed"]
+[connection signal="pressed" from="Talk" to="Dialogue" method="_on_talk_pressed"]

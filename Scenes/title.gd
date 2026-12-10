@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 	Title1.scale = Title1.scale.move_toward(Vector2(2.0, 2.0), 0.01)
 	Title2.scale = Title2.scale.move_toward(Vector2(2.0, 2.0), 0.01)
 	
-	$ColorRect.material.set_shader_parameter("cierre_picos", move_toward($ColorRect.material.get_shader_parameter("cierre_picos"), 0.1, 0.01))
+	$ColorRect.material.set_shader_parameter("cierre_picos", move_toward($ColorRect.material.get_shader_parameter("cierre_picos"), 0.1, 0.005))
 	if Input.is_action_just_pressed("arrow_down"):
 		Bop()
 
@@ -33,3 +33,7 @@ func Bop():
 	$ColorRect.material.set_shader_parameter("cierre_picos", 0.2)
 	#$ColorRect.material.set_shader_parameter("cierre_picos", move_toward()0.1)
 	print($ColorRect.material.get_shader_parameter("cierre_picos"))
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

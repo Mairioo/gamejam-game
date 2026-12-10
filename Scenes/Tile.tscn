@@ -113,3 +113,5 @@ offset_top = 574.0
 offset_right = 567.0
 offset_bottom = 614.0
 text = "Made in 8 days for The MFG Gambler's Jam •"
+
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
