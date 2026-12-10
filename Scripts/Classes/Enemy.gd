@@ -35,14 +35,13 @@ func _ready() -> void:
 	Global.beat.connect(countdown)
 
 func countdown(position):
-
 	BeatCountdown -= 1
 	if BeatCountdown == 0:
 		BeatCountdown = BeatsPerMove
 
 func set_pos():
 	position = position.snapped((Vector2.ONE * TILE_SIZE/2))
-
+	
 func _process(_delta: float) -> void:
 	if HP > 0:
 		if TargetSprite.visible and Iframes <= 0:
