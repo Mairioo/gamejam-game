@@ -69,7 +69,7 @@ tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_w48qg")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
-size = Vector2(643, 258)
+size = Vector2(643, 265)
 
 [node name="root" type="Node2D" unique_id=2147273330]
 script = ExtResource("1_ig7tw")
@@ -141,7 +141,7 @@ enemyPos = Array[Vector2]([Vector2(865, -290), Vector2(865, -225)])
 Camera = NodePath("../player/Camera")
 
 [node name="CollisionShape2D" parent="Camarea" index="0" unique_id=1988652380]
-position = Vector2(228.5, 21)
+position = Vector2(228.5, 17.5)
 shape = SubResource("RectangleShape2D_dg77c")
 
 [node name="Marker2D" type="Marker2D" parent="Camarea" unique_id=163131106]

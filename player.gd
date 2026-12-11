@@ -48,14 +48,14 @@ func _ready() -> void:
 func _unhandled_input(event):
 	for dir in inputs.keys():
 		if event.is_action_pressed(dir):
-			cooldown.start()
+			#cooldown.start()
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
 					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
-					can_move = false
+					#can_move = false
 					UI.HitMissSprite.play("Hit")
 					UI.Update_meter_value(7)
 					CurrentState = ANIMATION_STATES.MOVE

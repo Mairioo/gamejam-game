@@ -12,11 +12,11 @@ extends Area2D
 @export var Camera: Camera2D
 var LivingEnemies: Array
 signal spawn_enemies
-
+@onready var enemy_area = $CollisionShape2D
 func _on_body_entered(_body: Node2D) -> void:
 	Global.Cameovveridepos = Target.global_position
 	Global.CameraOverriden = true
-	spawn_enemies.emit()
+	spawn_enemies.emit(enemy_area.global_position)
 	if SpawnEnemies:
 		Wall.visible = true
 		#for i in len(enemies):
