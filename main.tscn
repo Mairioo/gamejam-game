@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bh0egftxho7j0" path="res://camarea.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://b15cxj6qasrmp" path="res://Scenes/Characters/speedy_joe.tscn" id="13_ycdy4"]
 [ext_resource type="Script" uid="uid://dl00f0hcarkkt" path="res://enemy_spawner.gd" id="14_w48qg"]
+[ext_resource type="PackedScene" uid="uid://b6pquxw214oqp" path="res://Scenes/elevator.tscn" id="15_vivmo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ycdy4"]
 texture = ExtResource("2_dg77c")
@@ -151,6 +152,9 @@ position = Vector2(233, 21)
 
 [node name="enemy_spawner" type="Node" parent="." unique_id=1534506246]
 script = ExtResource("14_w48qg")
+
+[node name="Elevator" parent="." unique_id=239558065 instance=ExtResource("15_vivmo")]
+position = Vector2(382, 319)
 
 [connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]
 [connection signal="spawn_enemies" from="Camarea" to="enemy_spawner" method="_on_camarea_spawn_enemies"]

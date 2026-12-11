@@ -12,7 +12,7 @@ extends CharacterBody2D
 @export var Camera: Camera2D
 
 @onready var SwordHB = $BasicAttackIndicator/Hitbos
-@onready var accuracy = $"../accuracy_temp_label"
+#@onready var accuracy = $"../accuracy_temp_label"
 @onready var BasicAttackIndicator = $BasicAttackIndicator
 
 @export_category("Spells (debug testing)")
@@ -54,18 +54,18 @@ func _ready() -> void:
 func _unhandled_input(event):
 	for dir in inputs.keys():
 		if event.is_action_pressed(dir):
-			#cooldown.start()
+			cooldown.start()
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
 					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
-					#can_move = false
+					can_move = false
 					UI.HitMissSprite.play("Hit")
 					UI.Update_meter_value(7)
 					CurrentState = ANIMATION_STATES.MOVE
-					accuracy.text = key
+					#accuracy.text = key
 					return
 				else:
 					UI.HitMissSprite.play("Miss")
@@ -199,11 +199,14 @@ func _physics_process(delta: float) -> void:
 			print(time_of_press)
 			print("attack")
 			SwordHB.visible = true
+			BasicAttackIndicator.play("Slash")
 			await get_tree().create_timer(0.1).timeout
 			SwordHB.visible = false
-			
+
 			
 			Stance = 0
+			await BasicAttackIndicator.animation_finished
+			BasicAttackIndicator.visible = false
 		else: Stance = 1
 			
 			
@@ -236,6 +239,7 @@ func animations():
 			
 func _on_cooldown_timeout() -> void:
 	can_move = true
+	print("hd")
 
 func _on_yowch_box_area_entered(area: Area2D) -> void:
 	Camera.apply_shake()

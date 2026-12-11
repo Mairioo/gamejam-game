@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://c85tiigrn2qkp" path="res://assets/Spirtes/Casettes/green_Casette7.png" id="14_yl1pv"]
 [ext_resource type="Texture2D" uid="uid://c2ehugd22qn1g" path="res://assets/Spirtes/Casettes/green_Casette9.png" id="15_m13ki"]
 [ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="17_3mbjb"]
+[ext_resource type="PackedScene" uid="uid://cc6a4l2y8dsdv" path="res://Scenes/Projectiles/Tornado.tscn" id="18_3mbjb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_grmq1"]
 atlas = ExtResource("1_ymrm4")
@@ -292,8 +293,10 @@ Spawn 4 long lasting traps at your closest diagonal."
 [node name="Shopcasette6" parent="ScrollContainer/Shop" unique_id=755291293 instance=ExtResource("3_io27d")]
 layout_mode = 2
 texture_normal = ExtResource("13_cuuv1")
-Price = 0.1
-Description = "...the OTHER... other one"
+CasetteValue = ExtResource("18_3mbjb")
+Price = 6.85
+Description = "Tornado:
+Spawn 4 whirlwinds that rotate around the casting point."
 
 [node name="Shopcasette7" parent="ScrollContainer/Shop" unique_id=140840352 instance=ExtResource("3_io27d")]
 layout_mode = 2

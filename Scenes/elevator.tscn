@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b6pquxw214oqp"]
+
+[ext_resource type="Texture2D" uid="uid://dxhmd0e25jp1q" path="res://assets/Spirtes/Elevator.png" id="1_cyba6"]
+
+[node name="Elevator" type="Node2D" unique_id=239558065]
+
+[node name="Texture" type="Sprite2D" parent="." unique_id=1800241974]
+texture = ExtResource("1_cyba6")
