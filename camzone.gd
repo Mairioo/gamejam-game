@@ -10,24 +10,24 @@ extends Area2D
 @export var enemyPos: Array[Vector2]
 
 @export var Camera: Camera2D
-
 var LivingEnemies: Array
-
+signal spawn_enemies
 
 func _on_body_entered(_body: Node2D) -> void:
 	Global.Cameovveridepos = Target.global_position
 	Global.CameraOverriden = true
-	
+	spawn_enemies.emit()
 	if SpawnEnemies:
 		Wall.visible = true
-		for i in len(enemies):
-			var Enemy = enemies[i].instantiate()
-			Enemy.global_position = enemyPos[i]
-			Enemy.Camera = Camera
-			add_child(Enemy)
-			LivingEnemies.append(Enemy)
-			Enemy.global_position = enemyPos[i].snapped(Vector2(32, 32))
-			SpawnEnemies = false
+		#for i in len(enemies):
+			#print(i)
+			#var Enemy = enemies[i].instantiate()
+			#Enemy.global_position = enemyPos[i]
+			#Enemy.Camera = Camera
+			#add_child(Enemy)
+			#Enemy.global_position = enemyPos[i].snapped(Vector2(32, 32))
+			#LivingEnemies.append(Enemy)
+			#SpawnEnemies = false
 
 
 func _on_body_exited(_body: Node2D) -> void:

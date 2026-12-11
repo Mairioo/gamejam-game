@@ -6,7 +6,7 @@ var BPM: float = 130
 var SecondsPerBeat: float = 60/BPM
 # hit windows are counted in seconds.
 var hit_windows = {
-	"Perfect": SecondsPerBeat + 0.25,
+	"Perfect": SecondsPerBeat + 0.05,
 	"Good": SecondsPerBeat + 0.025,
 	"Okay": SecondsPerBeat/ + 0.030
 }

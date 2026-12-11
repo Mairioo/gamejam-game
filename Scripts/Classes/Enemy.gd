@@ -15,7 +15,6 @@ var indicatoroffset: Vector2
 @export var Sprite: AnimatedSprite2D
 
 
-
 @export_category("numberssss")
 @export var net_worth: float = 1.5
 @export var damage: int
@@ -47,7 +46,7 @@ func countdown(position):
 
 func set_pos():
 	global_position = global_position.snapped((Vector2.ONE * TILE_SIZE/2))
-	#position -= Vector2.ONE * TILE_SIZE/2
+	position -= Vector2.ONE * TILE_SIZE/2
 
 
 func _process(_delta: float) -> void:
@@ -83,7 +82,6 @@ func _process(_delta: float) -> void:
 
 	
 	TargetSprite.position = indicatoroffset * TILE_SIZE
-	print(target_pos)
 	if BeatCountdown == 1:
 		TargetSprite.visible = true
 		match TargetingDirection:

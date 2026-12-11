@@ -2,8 +2,6 @@ extends CharacterBody2D
 @onready var sprite = $sprite
 @export var cooldown: Timer
 
-
-
 @onready var MoveSFX = $Move
 @onready var up = $DirectionChecker/Up
 @onready var down = $DirectionChecker/Down
@@ -54,7 +52,6 @@ func _unhandled_input(event):
 			for key in Global.hit_windows:
 				var hit_val = Global.hit_windows[key]
 				if time_of_press <= hit_val and can_move:
-					print("Hit window: ", time_of_press)
 					MoveSFX.play()
 					move(dir)
 					time_of_press = 0
@@ -65,7 +62,6 @@ func _unhandled_input(event):
 					accuracy.text = key
 					return
 				else:
-					#print("missed hit window: ", time_of_press)
 					UI.HitMissSprite.play("Miss")
 					UI.Update_meter_value(-20)
 					time_of_press = 0

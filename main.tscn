@@ -5,14 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://5a74iowwxyft" path="res://assets/Spirtes/floor.png" id="2_dg77c"]
 [ext_resource type="Texture2D" uid="uid://7i0hl8482ah" path="res://assets/Spirtes/walls.png" id="3_ycdy4"]
 [ext_resource type="Script" uid="uid://laag70grx0mf" path="res://camera.gd" id="5_4c57u"]
-[ext_resource type="PackedScene" uid="uid://den4beu25gel2" path="res://Scenes/Projectiles/null.tscn" id="5_dg77c"]
+[ext_resource type="PackedScene" uid="uid://den4beu25gel2" path="res://scenes/Projectiles/null.tscn" id="5_dg77c"]
 [ext_resource type="PackedScene" uid="uid://sr3f3uqrlykc" path="res://ui.tscn" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://bw8itlu0at114" path="res://Scripts/Classes/RhythmTilemap.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://c7nfhxlghakxc" path="res://temp_beat_label.gd" id="9_4c57u"]
-[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://Scenes/Characters/basic_joe.tscn" id="10_4c57u"]
-[ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://scenes/Characters/basic_joe.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://scenes/Projectiles/fire.tscn" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bh0egftxho7j0" path="res://camarea.tscn" id="11_efxa6"]
-[ext_resource type="PackedScene" uid="uid://b15cxj6qasrmp" path="res://Scenes/Characters/speedy_joe.tscn" id="13_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://b15cxj6qasrmp" path="res://scenes/Characters/speedy_joe.tscn" id="13_ycdy4"]
+[ext_resource type="Script" uid="uid://dl00f0hcarkkt" path="res://enemy_spawner.gd" id="14_w48qg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ycdy4"]
 texture = ExtResource("2_dg77c")
@@ -68,7 +69,7 @@ tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_w48qg")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
-size = Vector2(659.5, 223)
+size = Vector2(643, 258)
 
 [node name="root" type="Node2D" unique_id=2147273330]
 script = ExtResource("1_ig7tw")
@@ -135,13 +136,12 @@ top_level = true
 position = Vector2(861, -280)
 Target = NodePath("Marker2D")
 Wall = NodePath("StaticBody2D")
-SpawnEnemies = true
 enemies = Array[PackedScene]([ExtResource("10_4c57u"), ExtResource("13_ycdy4")])
 enemyPos = Array[Vector2]([Vector2(865, -290), Vector2(865, -225)])
 Camera = NodePath("../player/Camera")
 
 [node name="CollisionShape2D" parent="Camarea" index="0" unique_id=1988652380]
-position = Vector2(230.25, -3.5)
+position = Vector2(228.5, 21)
 shape = SubResource("RectangleShape2D_dg77c")
 
 [node name="Marker2D" type="Marker2D" parent="Camarea" unique_id=163131106]
@@ -150,7 +150,9 @@ position = Vector2(233, 21)
 [node name="StaticBody2D" type="StaticBody2D" parent="Camarea" unique_id=1065022186]
 
 [node name="enemy_spawner" type="Node" parent="." unique_id=1534506246]
+script = ExtResource("14_w48qg")
 
 [connection signal="timeout" from="cooldown" to="player" method="_on_cooldown_timeout"]
+[connection signal="spawn_enemies" from="Camarea" to="enemy_spawner" method="_on_camarea_spawn_enemies"]
 
 [editable path="Camarea"]
