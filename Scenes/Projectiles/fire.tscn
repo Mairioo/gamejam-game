@@ -70,6 +70,7 @@ script/source = "extends Area2D
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_grmq1"]
+radius = 28.006535
 
 [node name="Fire" type="Node2D" unique_id=805557320]
 top_level = true

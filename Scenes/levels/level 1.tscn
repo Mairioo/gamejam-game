@@ -46,3 +46,7 @@ Pattern = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="cam_area" unique_id=411376885]
 position = Vector2(609.25, 354.75)
 shape = SubResource("RectangleShape2D_fbemd")
+
+[node name="RhythmTilemap" type="TileMapLayer" parent="." unique_id=398597781]
+script = ExtResource("2_1c042")
+metadata/_custom_type_script = "uid://bw8itlu0at114"

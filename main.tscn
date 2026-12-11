@@ -5,14 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://5a74iowwxyft" path="res://assets/Spirtes/floor.png" id="2_dg77c"]
 [ext_resource type="Texture2D" uid="uid://7i0hl8482ah" path="res://assets/Spirtes/walls.png" id="3_ycdy4"]
 [ext_resource type="Script" uid="uid://laag70grx0mf" path="res://camera.gd" id="5_4c57u"]
-[ext_resource type="PackedScene" uid="uid://den4beu25gel2" path="res://scenes/Projectiles/null.tscn" id="5_dg77c"]
+[ext_resource type="PackedScene" uid="uid://cc6a4l2y8dsdv" path="res://Scenes/Projectiles/Tornado.tscn" id="5_w48qg"]
 [ext_resource type="PackedScene" uid="uid://sr3f3uqrlykc" path="res://ui.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cdm60bgnscxeq" path="res://Scenes/Projectiles/Wave.tscn" id="6_w48qg"]
 [ext_resource type="Script" uid="uid://bw8itlu0at114" path="res://Scripts/Classes/RhythmTilemap.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://c7nfhxlghakxc" path="res://temp_beat_label.gd" id="9_4c57u"]
-[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://scenes/Characters/basic_joe.tscn" id="10_4c57u"]
-[ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://scenes/Projectiles/fire.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://b20lxewge5mor" path="res://Scenes/Characters/basic_joe.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://bh0egftxho7j0" path="res://camarea.tscn" id="11_efxa6"]
-[ext_resource type="PackedScene" uid="uid://b15cxj6qasrmp" path="res://scenes/Characters/speedy_joe.tscn" id="13_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://b15cxj6qasrmp" path="res://Scenes/Characters/speedy_joe.tscn" id="13_ycdy4"]
 [ext_resource type="Script" uid="uid://dl00f0hcarkkt" path="res://enemy_spawner.gd" id="14_w48qg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ycdy4"]
@@ -87,8 +87,8 @@ position = Vector2(619, 364)
 cooldown = NodePath("../cooldown")
 UI = NodePath("../UI")
 Camera = NodePath("Camera")
-Spell1 = ExtResource("11_dg77c")
-Spell2 = ExtResource("5_dg77c")
+Spell1 = ExtResource("5_w48qg")
+Spell2 = ExtResource("6_w48qg")
 
 [node name="Camera" type="Camera2D" parent="player" unique_id=510005819]
 position = Vector2(45, 12)

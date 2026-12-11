@@ -32,17 +32,34 @@ signal measures(position)
 
 var EquippedSpell: int = 1
 #- CASETTES -------------------------------
+var OwnedCassettes = [
+	
+]
+
+var EquipedSpells = [
+	
+]
+
+
 const Cassettes = {
 	"fire": preload("res://assets/Spirtes/Casettes/green_Casette8.png"),
 	"slash": preload("res://assets/Spirtes/Casettes/green_Casette1.png"),
-	"null": preload("res://assets/Spirtes/Casettes/green_Casette5.png")
+	"null": preload("res://assets/Spirtes/Casettes/green_Casette5.png"),
+	"rage": preload("res://assets/Spirtes/Casettes/green_Casette3.png"),
+	"wave": preload("res://assets/Spirtes/Casettes/green_Casette2.png"),
+	"tornado": preload("res://assets/Spirtes/Casettes/green_Casette6.png")
 }
 
 const Spells = {
 	"Fire": preload("res://Scenes/Projectiles/fire.tscn"),
 	"Slash": preload("res://Scenes/Projectiles/Longslash.tscn"),
-	"Null": preload("res://Scenes/Projectiles/null.tscn")
+	"Null": preload("res://Scenes/Projectiles/null.tscn"),
+	"Rage": preload("res://Scenes/Projectiles/Rage.tscn"),
+	"Wave": preload("res://Scenes/Projectiles/Wave.tscn"),
+	"Tornado": preload("res://Scenes/Projectiles/Tornado.tscn")
 }
+
+
 
 
 func update_global_values(SecperBeat: float):

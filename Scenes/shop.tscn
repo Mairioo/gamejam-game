@@ -9,6 +9,17 @@
 [ext_resource type="Texture2D" uid="uid://b8ao53wrn51f4" path="res://assets/Spirtes/Casettes/Generic_Casette.png" id="3_tyrku"]
 [ext_resource type="Texture2D" uid="uid://c4dbu0elepeb3" path="res://assets/Spirtes/UI/dollah.png" id="4_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://dv1so2jjm0ppq" path="res://assets/Spirtes/Casettes/green_Casette5.png" id="4_s8dlv"]
+[ext_resource type="Texture2D" uid="uid://c3radnetnapwv" path="res://assets/Spirtes/Casettes/green_Casette2.png" id="10_0vsm1"]
+[ext_resource type="PackedScene" uid="uid://du3nipvcwnmsg" path="res://Scenes/Projectiles/Longslash.tscn" id="10_cuuv1"]
+[ext_resource type="Texture2D" uid="uid://x2whhhbo7c48" path="res://assets/Spirtes/Casettes/green_Casette3.png" id="11_3568l"]
+[ext_resource type="PackedScene" uid="uid://cdm60bgnscxeq" path="res://Scenes/Projectiles/Wave.tscn" id="12_m13ki"]
+[ext_resource type="Texture2D" uid="uid://c13hrtyi7cwrq" path="res://assets/Spirtes/Casettes/green_Casette4.png" id="12_mjtuy"]
+[ext_resource type="Texture2D" uid="uid://rit38owqhp83" path="res://assets/Spirtes/Casettes/green_Casette6.png" id="13_cuuv1"]
+[ext_resource type="PackedScene" uid="uid://c1wrawiieguit" path="res://Scenes/Projectiles/Rage.tscn" id="13_yl1pv"]
+[ext_resource type="PackedScene" uid="uid://den4beu25gel2" path="res://Scenes/Projectiles/null.tscn" id="14_m13ki"]
+[ext_resource type="Texture2D" uid="uid://c85tiigrn2qkp" path="res://assets/Spirtes/Casettes/green_Casette7.png" id="14_yl1pv"]
+[ext_resource type="Texture2D" uid="uid://c2ehugd22qn1g" path="res://assets/Spirtes/Casettes/green_Casette9.png" id="15_m13ki"]
+[ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="17_3mbjb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_grmq1"]
 atlas = ExtResource("1_ymrm4")
@@ -139,6 +150,7 @@ animations = [{
 [node name="Shop" type="CanvasLayer" unique_id=539639769]
 
 [node name="Player" type="TextureRect" parent="." unique_id=995203550]
+visible = false
 z_index = 5
 offset_left = 5.0
 offset_top = 376.0
@@ -205,30 +217,6 @@ scroll_active = false
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Shopcasette" parent="." unique_id=1859949199 instance=ExtResource("3_io27d")]
-offset_left = 310.0
-offset_top = 399.0
-offset_right = 377.0
-offset_bottom = 466.0
-Price = 999.99
-Description = "the BEST casette ever!!!"
-
-[node name="Shopcasette2" parent="." unique_id=166430410 instance=ExtResource("3_io27d")]
-offset_left = 621.0
-offset_top = 420.0
-offset_right = 688.0
-offset_bottom = 487.0
-Price = 0.5
-Description = "...the other one."
-
-[node name="Shopcasette3" parent="." unique_id=1668826865 instance=ExtResource("3_io27d")]
-offset_left = 939.0
-offset_top = 409.0
-offset_right = 1006.0
-offset_bottom = 476.0
-Price = 0.1
-Description = "...the OTHER... other one"
-
 [node name="Talk" type="Button" parent="." unique_id=135927026]
 offset_left = 879.0
 offset_top = 52.0
@@ -252,6 +240,80 @@ offset_right = 190.5
 offset_bottom = 61.0
 theme_override_colors/default_color = Color(0.21568628, 0.5803922, 0.43137255, 1)
 text = "YOU'RE BROKE!!!!"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=462706522]
+offset_left = -6.0
+offset_top = 378.0
+offset_right = 579.5
+offset_bottom = 510.5
+scale = Vector2(2, 2)
+
+[node name="Shop" type="HBoxContainer" parent="ScrollContainer" unique_id=994931618]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Shopcasette" parent="ScrollContainer/Shop" unique_id=1859949199 instance=ExtResource("3_io27d")]
+layout_mode = 2
+CasetteValue = ExtResource("10_cuuv1")
+Price = 5.99
+Description = "Slash:
+Slice the 3 tiles in front of you."
+
+[node name="Shopcasette2" parent="ScrollContainer/Shop" unique_id=166430410 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("10_0vsm1")
+CasetteValue = ExtResource("12_m13ki")
+Price = 3.8
+Description = "Wave:
+Hit 6 spaces in front of you with a slow moving wave."
+
+[node name="Shopcasette3" parent="ScrollContainer/Shop" unique_id=1668826865 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("11_3568l")
+CasetteValue = ExtResource("13_yl1pv")
+Price = 9.99
+Description = "Rage:
+Spawn explosions in a circle around you."
+
+[node name="Shopcasette4" parent="ScrollContainer/Shop" unique_id=872554756 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("12_mjtuy")
+Price = 0.1
+Description = "...the OTHER... other one"
+
+[node name="Shopcasette5" parent="ScrollContainer/Shop" unique_id=1944266597 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("4_s8dlv")
+CasetteValue = ExtResource("14_m13ki")
+Price = 9.22
+Description = "Untextured:
+Spawn 4 long lasting traps at your closest diagonal."
+
+[node name="Shopcasette6" parent="ScrollContainer/Shop" unique_id=755291293 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("13_cuuv1")
+Price = 0.1
+Description = "...the OTHER... other one"
+
+[node name="Shopcasette7" parent="ScrollContainer/Shop" unique_id=140840352 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("14_yl1pv")
+Price = 0.1
+Description = "...the OTHER... other one"
+
+[node name="Shopcasette8" parent="ScrollContainer/Shop" unique_id=829314397 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("2_s8dlv")
+CasetteValue = ExtResource("17_3mbjb")
+Price = 2.12
+Description = "Fire:
+Cover the 2 spaces in front of you with fire."
+
+[node name="Shopcasette9" parent="ScrollContainer/Shop" unique_id=824591307 instance=ExtResource("3_io27d")]
+layout_mode = 2
+texture_normal = ExtResource("15_m13ki")
+Price = 0.1
+Description = "...the OTHER... other one"
 
 [connection signal="pressed" from="Player/ScrollContainer/OwnedCassettes/Cassette" to="Player/ScrollContainer/OwnedCassettes/Cassette" method="_on_pressed"]
 [connection signal="pressed" from="Talk" to="Dialogue" method="_on_talk_pressed"]

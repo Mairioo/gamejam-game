@@ -211,7 +211,8 @@ script/source = "extends Node2D
 signal donetalking
 
 const Portraits = {
-	\"Base\": preload(\"res://assets/Portraits/Default.tres\")
+	\"Base\": preload(\"res://assets/Portraits/Default.tres\"),
+	\"ZM\": preload(\"res://assets/Portraits/ZM.tres\")
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -219,7 +220,7 @@ func _ready() -> void:
 	await get_tree().create_timer(3).timeout
 	#sayline(\"Yo octo theres hit windows now (feel free to tweak em, the hit windows are in seconds) and movement delay to get rid of spamming!.\",\"Base\",\"Happy\")
 	#await donetalking
-	sayline(\"This reminds me of the time in [color=deep_pink][shake]TETO CLICKER[/shake][/color] when you [shake]CLICKED[/shake] teto.\", \"Base\", \"Happy\")
+	sayline(\"Another day, another day.\", \"ZM\", \"Neutral\")
 	await donetalking
 	sayline(\"I actaully think I am more of a [color=cyan][shake]HATSUNE MIKU[/shake][/color] fan myself.\", \"Base\", \"Mad\")
 
@@ -448,7 +449,7 @@ position = Vector2(1036, 518)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_grmq1")
 animation = &"charged"
-frame_progress = 0.8057747
+frame_progress = 0.18637057
 
 [node name="HPbar" type="AnimatedSprite2D" parent="." unique_id=466187558]
 texture_filter = 1

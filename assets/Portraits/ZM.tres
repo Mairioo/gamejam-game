@@ -1,0 +1,78 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dlo06bni117ps"]
+
+[ext_resource type="Texture2D" uid="uid://dlpu46g1trxln" path="res://assets/Portraits/portrait_zm.png" id="1_3iju6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05gq2"]
+atlas = ExtResource("1_3iju6")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvmjp"]
+atlas = ExtResource("1_3iju6")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uqx1"]
+atlas = ExtResource("1_3iju6")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83hpu"]
+atlas = ExtResource("1_3iju6")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm5be"]
+atlas = ExtResource("1_3iju6")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbyq1"]
+atlas = ExtResource("1_3iju6")
+region = Rect2(300, 0, 100, 100)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05gq2")
+}],
+"loop": 1,
+"name": &"Happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvmjp")
+}],
+"loop": 1,
+"name": &"Mad",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uqx1")
+}],
+"loop": 1,
+"name": &"Neutral",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83hpu")
+}],
+"loop": 1,
+"name": &"Stupid",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm5be")
+}],
+"loop": 1,
+"name": &"Suprise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbyq1")
+}],
+"loop": 1,
+"name": &"Worried",
+"speed": 5.0
+}]

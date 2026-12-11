@@ -41,6 +41,12 @@ func set_pos():
 	position -= Vector2.ONE * TILE_SIZE/2
 	sprite.offset.y = -TILE_SIZE/2
 func _ready() -> void:
+	
+	
+	# WE NEED THESE LINES FOR LATER
+	#Spell1 = Global.EquipedSpells[0]
+	#Spell2 = Global.EquipedSpells[1]
+	
 	await get_tree().process_frame
 	cooldown.wait_time = Global.SecondsPerBeat / 1.25
 	set_pos()
@@ -118,6 +124,12 @@ func _physics_process(delta: float) -> void:
 			UI.Casette1 = Global.Cassettes["slash"]
 		Global.Spells["Null"]:
 			UI.Casette1 = Global.Cassettes["null"]
+		Global.Spells["Rage"]:
+			UI.Casette1 = Global.Cassettes['rage']
+		Global.Spells["Wave"]:
+			UI.Casette1 = Global.Cassettes['wave']
+		Global.Spells["Tornado"]:
+			UI.Casette1 = Global.Cassettes['tornado']
 			
 	match Spell1:
 		Global.Spells['Fire']:
@@ -126,7 +138,12 @@ func _physics_process(delta: float) -> void:
 			UI.Casette2 = Global.Cassettes["slash"]
 		Global.Spells["Null"]:
 			UI.Casette2 = Global.Cassettes["null"]
-			
+		Global.Spells["Rage"]:
+			UI.Casette2 = Global.Cassettes['rage']
+		Global.Spells["Wave"]:
+			UI.Casette2 = Global.Cassettes['wave']
+		Global.Spells["Tornado"]:
+			UI.Casette2 = Global.Cassettes['tornado']
 	
 	match Stance:
 		0:

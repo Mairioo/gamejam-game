@@ -8,6 +8,8 @@ var amount_of_enemies = randi_range(5,10)# chooses a random amount between 5 and
 var basic_joe = preload("res://Scenes/Characters/basic_joe.tscn")
 var speedy_joe = preload("res://scenes/Characters/speedy_joe.tscn")
 var did_spawn: bool = false
+
+
 func random_enemy_pos(enemy_offset):
 	print(spawn_shape.position)
 	print("origin: ", origin)
@@ -17,6 +19,9 @@ func random_enemy_pos(enemy_offset):
 	var y = origin.y + randi_range(spawn_shape.position.y, spawn_shape.end.y)
 
 	return Vector2(x,y)
+	
+	
+	
 func spawn_enemies(enemy_offset):
 	for i in range(amount_of_enemies):
 		var enemy_pos = random_enemy_pos(enemy_offset)
