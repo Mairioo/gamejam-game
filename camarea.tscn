@@ -14,5 +14,7 @@ SpawnEnemies = true
 shape = SubResource("RectangleShape2D_grmq1")
 debug_color = Color(1, 1, 1, 0.41960785)
 
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=903793615]
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

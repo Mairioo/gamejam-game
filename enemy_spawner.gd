@@ -42,4 +42,5 @@ func spawn_enemies(enemy_offset):
 func _ready() -> void:
 	pass
 func _on_camarea_spawn_enemies(enemy_offset) -> void:
-	spawn_enemies(enemy_offset)
+	#spawn_enemies(enemy_offset)
+	pass

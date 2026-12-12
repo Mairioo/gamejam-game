@@ -8,6 +8,8 @@ var Beat: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Conductor.connect("bop", Bop)
+	Conductor.start()
+	Conductor.play()
 	$VBoxContainer/Start.grab_focus()
 
 
@@ -37,3 +39,7 @@ func Bop():
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_start_pressed() -> void:
+	SceneTransition.LoadnewScene("res://Scenes/levels/level 1.tscn")

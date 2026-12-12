@@ -10,6 +10,8 @@ extends CanvasLayer
 @onready var Casette1: Texture2D
 @onready var Casette2: Texture2D
 
+@onready var dialogue = $Dialogue
+
 var EquippedSpell: bool = false
 
 var tween:Tween

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://imun20d3u1yo"
+path="res://.godot/imported/bass 11.wav-dfecb2adb329aecbc29ac122027cae83.sample"
+
+[deps]
+
+source_file="res://music/Stage2/bass 11.wav"
+dest_files=["res://.godot/imported/bass 11.wav-dfecb2adb329aecbc29ac122027cae83.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

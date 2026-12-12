@@ -14,7 +14,7 @@ var closest = 0.0
 
 signal bop
 
-func _ready() -> void:
+func start():
 	#play()
 	seconds_per_beat = 60.0 / bpm
 	Global.BPM = self.bpm

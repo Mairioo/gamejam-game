@@ -70,7 +70,10 @@ tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_w48qg")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
-size = Vector2(643, 265)
+size = Vector2(643, 227)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grmq1"]
+size = Vector2(127, 35)
 
 [node name="root" type="Node2D" unique_id=2147273330]
 script = ExtResource("1_ig7tw")
@@ -142,13 +145,19 @@ enemyPos = Array[Vector2]([Vector2(865, -290), Vector2(865, -225)])
 Camera = NodePath("../player/Camera")
 
 [node name="CollisionShape2D" parent="Camarea" index="0" unique_id=1988652380]
-position = Vector2(228.5, 17.5)
+position = Vector2(228.5, -1.5)
 shape = SubResource("RectangleShape2D_dg77c")
 
 [node name="Marker2D" type="Marker2D" parent="Camarea" unique_id=163131106]
 position = Vector2(233, 21)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Camarea" unique_id=1065022186]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camarea/StaticBody2D" unique_id=570648758]
+position = Vector2(485, 172)
+shape = SubResource("RectangleShape2D_grmq1")
 
 [node name="enemy_spawner" type="Node" parent="." unique_id=1534506246]
 script = ExtResource("14_w48qg")

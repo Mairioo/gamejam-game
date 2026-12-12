@@ -88,6 +88,11 @@ const PossibleLines: Array = [
 ]
 	
 func _ready() -> void:
+	Conductor.stream = preload(\"res://music/shop shop shop shop.wav\")
+	Conductor.start()
+	Conductor.play()
+	
+	
 	$\"../Door\".play(\"default\")
 
 func _process(_delta: float) -> void:

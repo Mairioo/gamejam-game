@@ -220,9 +220,9 @@ func _ready() -> void:
 	await get_tree().create_timer(3).timeout
 	#sayline(\"Yo octo theres hit windows now (feel free to tweak em, the hit windows are in seconds) and movement delay to get rid of spamming!.\",\"Base\",\"Happy\")
 	#await donetalking
-	sayline(\"Another day, another day.\", \"ZM\", \"Neutral\")
-	await donetalking
-	sayline(\"I actaully think I am more of a [color=cyan][shake]HATSUNE MIKU[/shake][/color] fan myself.\", \"Base\", \"Mad\")
+	#sayline(\"Another day, another day.\", \"ZM\", \"Neutral\")
+	#await donetalking
+	#sayline(\"I actaully think I am more of a [color=cyan][shake]HATSUNE MIKU[/shake][/color] fan myself.\", \"Base\", \"Mad\")
 
 
 
@@ -244,9 +244,9 @@ func sayline(Line: String, Character: String, Emotion: String):
 	
 	for i in len(Line):
 		Text.visible_characters += 1
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.03).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(2).timeout
 	Display.visible = false
 	Portrait.play_backwards(\"Enter\")
 	await Portrait.animation_finished
