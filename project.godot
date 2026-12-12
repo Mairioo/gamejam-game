@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://dph3x0obs3ryu"
 
 Global="*uid://deoe17057jhlg"
 Conductor="*uid://bsaidrr4omtp"
+SceneTransition="*uid://bpvlpgj2imrrm"
 
 [display]
 

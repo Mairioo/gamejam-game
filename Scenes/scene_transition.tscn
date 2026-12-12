@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bpvlpgj2imrrm"]
+
+[ext_resource type="Texture2D" uid="uid://bk11r0ujitpym" path="res://assets/Spirtes/evator_open.png" id="1_crfs3"]
+[ext_resource type="Script" uid="uid://dwl12r0lo3dpg" path="res://Scenes/scene_transition.gd" id="1_vin40"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crfs3"]
+atlas = ExtResource("1_crfs3")
+region = Rect2(0, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vin40"]
+atlas = ExtResource("1_crfs3")
+region = Rect2(192, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sxkv"]
+atlas = ExtResource("1_crfs3")
+region = Rect2(384, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sd3nk"]
+atlas = ExtResource("1_crfs3")
+region = Rect2(576, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nemr"]
+atlas = ExtResource("1_crfs3")
+region = Rect2(768, 0, 192, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grmq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crfs3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vin40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sxkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sd3nk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nemr")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=1856320374]
+script = ExtResource("1_vin40")
+
+[node name="Door" type="AnimatedSprite2D" parent="." unique_id=285205212]
+z_index = 200
+position = Vector2(596, 334)
+scale = Vector2(9.1, 9.1)
+sprite_frames = SubResource("SpriteFrames_grmq1")
+frame = 4
+frame_progress = 1.0

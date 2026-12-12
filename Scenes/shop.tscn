@@ -4,9 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://mtjbulc5o31v" path="res://assets/Spirtes/UI/Sprite-0019.png" id="1_ymrm4"]
 [ext_resource type="Texture2D" uid="uid://87ia000x701n" path="res://assets/Spirtes/UI/shooptextbox.png" id="2_io27d"]
 [ext_resource type="Texture2D" uid="uid://ccga8bxvtk63" path="res://assets/Spirtes/Casettes/green_Casette8.png" id="2_s8dlv"]
-[ext_resource type="Script" uid="uid://62stptji1sy5" path="res://Scenes/cassetteequipable.gd" id="3_5xp22"]
 [ext_resource type="PackedScene" uid="uid://lp4emkj808jn" path="res://Scenes/shopcasette.tscn" id="3_io27d"]
-[ext_resource type="Texture2D" uid="uid://b8ao53wrn51f4" path="res://assets/Spirtes/Casettes/Generic_Casette.png" id="3_tyrku"]
 [ext_resource type="Texture2D" uid="uid://c4dbu0elepeb3" path="res://assets/Spirtes/UI/dollah.png" id="4_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://dv1so2jjm0ppq" path="res://assets/Spirtes/Casettes/green_Casette5.png" id="4_s8dlv"]
 [ext_resource type="Texture2D" uid="uid://c3radnetnapwv" path="res://assets/Spirtes/Casettes/green_Casette2.png" id="10_0vsm1"]
@@ -21,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://c2ehugd22qn1g" path="res://assets/Spirtes/Casettes/green_Casette9.png" id="15_m13ki"]
 [ext_resource type="PackedScene" uid="uid://blsicdjscibau" path="res://Scenes/Projectiles/fire.tscn" id="17_3mbjb"]
 [ext_resource type="PackedScene" uid="uid://cc6a4l2y8dsdv" path="res://Scenes/Projectiles/Tornado.tscn" id="18_3mbjb"]
+[ext_resource type="Texture2D" uid="uid://bk11r0ujitpym" path="res://assets/Spirtes/evator_open.png" id="22_jhx1v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_grmq1"]
 atlas = ExtResource("1_ymrm4")
@@ -88,6 +87,8 @@ const PossibleLines: Array = [
 	
 ]
 	
+func _ready() -> void:
+	$\"../Door\".play(\"default\")
 
 func _process(_delta: float) -> void:
 	$\"../Moolah/$$\".text = str(Global.Money)
@@ -124,6 +125,12 @@ func _on_talk_pressed() -> void:
 	#sayline(PossibleLines[-1])
 	await donetalking
 	$\"../Talk\".disabled = false
+
+
+func _on_exit_pressed() -> void:
+	$\"../Exit\".disabled = true
+	Global.CurrentLevel += 1
+	SceneTransition.LoadnewScene(\"res://Scenes/levels/level \" + str(Global.CurrentLevel) + \".tscn\")
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tyrku"]
@@ -148,6 +155,49 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_crfs3"]
+atlas = ExtResource("22_jhx1v")
+region = Rect2(0, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vin40"]
+atlas = ExtResource("22_jhx1v")
+region = Rect2(192, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sxkv"]
+atlas = ExtResource("22_jhx1v")
+region = Rect2(384, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sd3nk"]
+atlas = ExtResource("22_jhx1v")
+region = Rect2(576, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nemr"]
+atlas = ExtResource("22_jhx1v")
+region = Rect2(768, 0, 192, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dvu38"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crfs3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vin40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sxkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sd3nk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nemr")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Shop" type="CanvasLayer" unique_id=539639769]
 
 [node name="Player" type="TextureRect" parent="." unique_id=995203550]
@@ -159,30 +209,6 @@ offset_right = 133.0
 offset_bottom = 504.0
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_grmq1")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="Player" unique_id=1881945980]
-z_index = -1
-layout_mode = 0
-offset_left = 28.0
-offset_top = -79.0
-offset_right = 127.5
-offset_bottom = 63.5
-
-[node name="OwnedCassettes" type="VBoxContainer" parent="Player/ScrollContainer" unique_id=1845302225]
-layout_mode = 2
-
-[node name="Cassette" type="TextureButton" parent="Player/ScrollContainer/OwnedCassettes" unique_id=811989785]
-layout_mode = 2
-texture_normal = ExtResource("3_tyrku")
-script = ExtResource("3_5xp22")
-
-[node name="Cassette2" type="TextureButton" parent="Player/ScrollContainer/OwnedCassettes" unique_id=1757286684]
-layout_mode = 2
-texture_normal = ExtResource("2_s8dlv")
-
-[node name="Cassette3" type="TextureButton" parent="Player/ScrollContainer/OwnedCassettes" unique_id=1347634819]
-layout_mode = 2
-texture_normal = ExtResource("4_s8dlv")
 
 [node name="BG" type="AnimatedSprite2D" parent="." unique_id=1288056969]
 position = Vector2(696, 332)
@@ -224,6 +250,13 @@ offset_top = 52.0
 offset_right = 1118.0
 offset_bottom = 111.0
 text = "Talk"
+
+[node name="Exit" type="Button" parent="." unique_id=1475536087]
+offset_left = 880.0
+offset_top = 123.0
+offset_right = 1119.0
+offset_bottom = 182.0
+text = "Done Shopping?"
 
 [node name="Moolah" type="TextureRect" parent="." unique_id=718293488]
 offset_left = 541.0
@@ -318,5 +351,13 @@ texture_normal = ExtResource("15_m13ki")
 Price = 0.1
 Description = "...the OTHER... other one"
 
-[connection signal="pressed" from="Player/ScrollContainer/OwnedCassettes/Cassette" to="Player/ScrollContainer/OwnedCassettes/Cassette" method="_on_pressed"]
+[node name="Door" type="AnimatedSprite2D" parent="." unique_id=1871484557]
+z_index = 200
+position = Vector2(596, 334)
+scale = Vector2(9.1, 9.1)
+sprite_frames = SubResource("SpriteFrames_dvu38")
+frame = 4
+frame_progress = 1.0
+
 [connection signal="pressed" from="Talk" to="Dialogue" method="_on_talk_pressed"]
+[connection signal="pressed" from="Exit" to="Dialogue" method="_on_exit_pressed"]

@@ -16,7 +16,7 @@ var FullLoopProgress: float
 
 var MeterValue = 0
 
-
+var CurrentLevel: int = 1
 
 var PlayerPos: Vector2
 #- Camera Jam -----------------------------

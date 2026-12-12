@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://b6pquxw214oqp"]
 
+[ext_resource type="Script" uid="uid://dut3xarj8d1m" path="res://Scenes/elevator.gd" id="1_7i85y"]
 [ext_resource type="Texture2D" uid="uid://dxhmd0e25jp1q" path="res://assets/Spirtes/Elevator.png" id="1_cyba6"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grmq1"]
+size = Vector2(111, 109)
+
 [node name="Elevator" type="Node2D" unique_id=239558065]
+script = ExtResource("1_7i85y")
 
 [node name="Texture" type="Sprite2D" parent="." unique_id=1800241974]
 texture = ExtResource("1_cyba6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=203230619]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=363713000]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_grmq1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
